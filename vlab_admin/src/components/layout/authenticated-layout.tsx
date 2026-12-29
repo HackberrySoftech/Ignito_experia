@@ -22,7 +22,9 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
     location.pathname.startsWith('/student/chemistry') ||
     location.pathname.startsWith('/student/physics-lab') ||
     location.pathname.startsWith('/student/science-lab') ||
-    location.pathname.startsWith('/student/math-lab')
+    location.pathname.startsWith('/student/math-lab') ||
+    location.pathname.startsWith('/student/biology-lab') ||
+    location.pathname.startsWith('/student/microbiology-lab')
   const { auth } = useAuthStore()
 
   // Bootstrap: if token exists but user is null (page refresh), restore from /auth/me

@@ -1,0 +1,13 @@
+/** Descriptions of the six stains. Stage texts and colours come from the staining engine. */
+import { METHODS, appearance } from "../engines/stainingEngine.js";
+const NOTE = "Colours are simulated. The lab explains the principle and does not replace a laboratory protocol.";
+const m = (slug, name, category, description, principle, specimens) => ({ slug, name, category, description, principle, specimens, notes: NOTE, steps: METHODS[slug].map((s, i) => ({ ...s, number: i + 1 })), colours: { positive: appearance(slug, METHODS[slug].length - 1, { gram: slug === "acid-fast" ? "myco" : "pos", spore: true, capsule: true }), negative: appearance(slug, METHODS[slug].length - 1, { gram: "neg", spore: false, capsule: false }) } });
+export const STAINS = [
+  m("gram", "Gram Staining", "differential", "Separates bacteria into Gram-positive (violet) and Gram-negative (pink).", "A thick peptidoglycan wall keeps the crystal violet–iodine complex when alcohol is added. A thin wall loses it.", ["staphylococcus-aureus", "escherichia-coli", "bacillus-subtilis", "neisseria-meningitidis", "streptococcus-pyogenes", "pseudomonas-aeruginosa", "mycobacterium-tuberculosis"]),
+  m("acid-fast", "Acid-Fast Staining", "differential", "Shows bacteria with waxy walls, such as Mycobacterium.", "Mycolic acids hold carbol fuchsin even when washed with acid-alcohol.", ["mycobacterium-tuberculosis", "escherichia-coli", "staphylococcus-aureus"]),
+  m("simple", "Simple Staining", "simple", "One basic dye shows size, shape and arrangement.", "The positive dye is attracted by the negatively charged cell surface.", ["staphylococcus-aureus", "escherichia-coli", "vibrio-cholerae", "streptococcus-pyogenes", "treponema-pallidum"]),
+  m("negative", "Negative Staining", "simple", "Colours the background and leaves the cells clear.", "The acidic dye is repelled by the negative cell surface.", ["cryptococcus-neoformans", "streptococcus-pneumoniae", "escherichia-coli", "leptospira-interrogans"]),
+  m("endospore", "Endospore Staining", "structural", "Shows resistant spores inside or outside the cell.", "Steam drives malachite green into the spore coat. Water cannot wash it out.", ["bacillus-subtilis", "clostridium-tetani", "clostridioides-difficile", "escherichia-coli"]),
+  m("capsule", "Capsule Staining", "structural", "Shows the sugar capsule round the cell.", "The capsule binds dye weakly, so copper sulfate washes it to pale blue.", ["streptococcus-pneumoniae", "cryptococcus-neoformans", "staphylococcus-epidermidis"]),
+];
+export const MICROSCOPES = [{ slug: "compound-light-microscope", name: "Compound Light Microscope", type: "compound", eyepiece: 10 }];

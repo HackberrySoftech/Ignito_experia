@@ -1,0 +1,623 @@
+{
+ "note": "Written by scripts/inspect-biology-glb.mjs. Do not edit.",
+ "models": [
+  {
+   "source": "library",
+   "file": "anus.glb",
+   "bytes": 14060,
+   "triangles": 1166,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "ExternalAnalSphincter_Left",
+    "ExternalAnalSphincter_Right",
+    "DistalRectum_Context"
+   ],
+   "nodes": [
+    "Anus_Specimen",
+    "ExternalAnalSphincter_Left",
+    "ExternalAnalSphincter_Right",
+    "DistalRectum_Context"
+   ],
+   "materials": [
+    "ExternalAnalSphincter_Left",
+    "DistalRectum_Context"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "appendix.glb",
+   "bytes": 30064,
+   "triangles": 3340,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "VermiformAppendix",
+    "Mesoappendix",
+    "Caecum_AscendingColon_Cropped",
+    "DistalIleum"
+   ],
+   "nodes": [
+    "Appendix_Specimen",
+    "VermiformAppendix",
+    "Mesoappendix",
+    "Caecum_AscendingColon_Cropped",
+    "DistalIleum"
+   ],
+   "materials": [
+    "Appendix",
+    "Mesoappendix",
+    "Colon",
+    "Ileum"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "body/female.glb",
+   "bytes": 2135264,
+   "triangles": 323850,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Region_brain",
+    "Region_eyeball",
+    "Region_salivary-glands",
+    "Region_pharynx",
+    "Region_esophagus",
+    "Region_heart",
+    "Region_lungs",
+    "Region_liver",
+    "Region_gallbladder",
+    "Region_stomach",
+    "Region_spleen",
+    "Region_pancreas",
+    "Region_kidneys",
+    "Region_small-intestine",
+    "Region_large-intestine",
+    "Region_appendix",
+    "Region_rectum",
+    "Region_anus",
+    "Region_skin",
+    "Reference_Anatomy"
+   ],
+   "nodes": [
+    "Body_female",
+    "Region_brain",
+    "Region_eyeball",
+    "Region_salivary-glands",
+    "Region_pharynx",
+    "Region_esophagus",
+    "Region_heart",
+    "Region_lungs",
+    "Region_liver",
+    "Region_gallbladder",
+    "Region_stomach",
+    "Region_spleen",
+    "Region_pancreas",
+    "Region_kidneys",
+    "Region_small-intestine",
+    "Region_large-intestine",
+    "Region_appendix",
+    "Region_rectum",
+    "Region_anus",
+    "Region_skin",
+    "Reference_Anatomy"
+   ],
+   "materials": [
+    "region-brain",
+    "region-skin",
+    "reference-anatomy"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "body/male.glb",
+   "bytes": 1944436,
+   "triangles": 290578,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Region_brain",
+    "Region_eyeball",
+    "Region_salivary-glands",
+    "Region_pharynx",
+    "Region_esophagus",
+    "Region_heart",
+    "Region_lungs",
+    "Region_liver",
+    "Region_gallbladder",
+    "Region_stomach",
+    "Region_spleen",
+    "Region_pancreas",
+    "Region_kidneys",
+    "Region_small-intestine",
+    "Region_large-intestine",
+    "Region_appendix",
+    "Region_rectum",
+    "Region_anus",
+    "Region_skin",
+    "Reference_Anatomy"
+   ],
+   "nodes": [
+    "Body_male",
+    "Region_brain",
+    "Region_eyeball",
+    "Region_salivary-glands",
+    "Region_pharynx",
+    "Region_esophagus",
+    "Region_heart",
+    "Region_lungs",
+    "Region_liver",
+    "Region_gallbladder",
+    "Region_stomach",
+    "Region_spleen",
+    "Region_pancreas",
+    "Region_kidneys",
+    "Region_small-intestine",
+    "Region_large-intestine",
+    "Region_appendix",
+    "Region_rectum",
+    "Region_anus",
+    "Region_skin",
+    "Reference_Anatomy"
+   ],
+   "materials": [
+    "region-brain",
+    "region-skin",
+    "reference-anatomy"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "brain.glb",
+   "bytes": 2570592,
+   "triangles": 377692,
+   "compression": "meshopt",
+   "textures": 3,
+   "meshes": [
+    "tripo_node_938185c2-e59c-4f52-8e5e-bb526af0889b"
+   ],
+   "nodes": [
+    "tripo_node_938185c2-e59c-4f52-8e5e-bb526af0889b"
+   ],
+   "materials": [
+    "tripo_material_938185c2-e59c-4f52-8e5e-bb526af0889b"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "duodenum.glb",
+   "bytes": 30468,
+   "triangles": 1860,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Duodenum"
+   ],
+   "nodes": [
+    "Duodenum_Specimen",
+    "Duodenum"
+   ],
+   "materials": [
+    "Duodenum"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "esophagus.glb",
+   "bytes": 6108,
+   "triangles": 578,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Esophagus"
+   ],
+   "nodes": [
+    "Esophagus_Specimen",
+    "Esophagus"
+   ],
+   "materials": [
+    "Esophagus"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "eyeball.glb",
+   "bytes": 2203616,
+   "triangles": 320250,
+   "compression": "meshopt",
+   "textures": 3,
+   "meshes": [
+    "tripo_node_ebf243bf-d3b6-4331-9960-3b03130a2b84"
+   ],
+   "nodes": [
+    "tripo_node_ebf243bf-d3b6-4331-9960-3b03130a2b84"
+   ],
+   "materials": [
+    "tripo_material_ebf243bf-d3b6-4331-9960-3b03130a2b84"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "gallbladder.glb",
+   "bytes": 21800,
+   "triangles": 2674,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Gallbladder",
+    "CysticDuct"
+   ],
+   "nodes": [
+    "Gallbladder_Specimen",
+    "Gallbladder",
+    "CysticDuct"
+   ],
+   "materials": [
+    "Gallbladder",
+    "CysticDuct"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "heart.glb",
+   "bytes": 3321148,
+   "triangles": 386597,
+   "compression": "meshopt",
+   "textures": 3,
+   "meshes": [
+    "tripo_node_9c16954f-d29a-4a4b-baf4-ba02eda23201"
+   ],
+   "nodes": [
+    "tripo_node_9c16954f-d29a-4a4b-baf4-ba02eda23201"
+   ],
+   "materials": [
+    "tripo_mat_9c16954f-d29a-4a4b-baf4-ba02eda23201"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "intestine.glb",
+   "bytes": 1980780,
+   "triangles": 308748,
+   "compression": "meshopt",
+   "textures": 1,
+   "meshes": [
+    "tripo_node_62b379d0-ce68-4c4f-9391-eb1f11136f30"
+   ],
+   "nodes": [
+    "tripo_node_62b379d0-ce68-4c4f-9391-eb1f11136f30"
+   ],
+   "materials": [
+    "tripo_material_62b379d0-ce68-4c4f-9391-eb1f11136f30"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "kidneys.glb",
+   "bytes": 2190764,
+   "triangles": 327452,
+   "compression": "meshopt",
+   "textures": 3,
+   "meshes": [
+    "tripo_node_e5de9656-5b36-4996-8f10-3690a202b494"
+   ],
+   "nodes": [
+    "tripo_node_e5de9656-5b36-4996-8f10-3690a202b494"
+   ],
+   "materials": [
+    "tripo_material_e5de9656-5b36-4996-8f10-3690a202b494"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "large-intestine.glb",
+   "bytes": 106736,
+   "triangles": 14930,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Caecum_AscendingColon",
+    "TransverseColon",
+    "DescendingColon_SigmoidColon",
+    "Rectum",
+    "VermiformAppendix"
+   ],
+   "nodes": [
+    "LargeIntestine_Specimen",
+    "Caecum_AscendingColon",
+    "TransverseColon",
+    "DescendingColon_SigmoidColon",
+    "Rectum",
+    "VermiformAppendix"
+   ],
+   "materials": [
+    "Caecum_AscendingColon",
+    "TransverseColon",
+    "DescendingColon_SigmoidColon",
+    "Rectum",
+    "VermiformAppendix"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "liver.glb",
+   "bytes": 567024,
+   "triangles": 91406,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Liver_RightLobe",
+    "Liver_LeftLobe",
+    "Liver_CaudateLobe",
+    "HepaticPortalVein"
+   ],
+   "nodes": [
+    "Liver_Specimen",
+    "Liver_RightLobe",
+    "Liver_LeftLobe",
+    "Liver_CaudateLobe",
+    "HepaticPortalVein"
+   ],
+   "materials": [
+    "Liver_RightLobe",
+    "Liver_LeftLobe",
+    "Liver_CaudateLobe",
+    "PortalVein"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "lungs.glb",
+   "bytes": 4455976,
+   "triangles": 350772,
+   "compression": "meshopt",
+   "textures": 3,
+   "meshes": [
+    "tripo_node_a2c7b654-b225-4f4d-9d04-c8d7d752252c"
+   ],
+   "nodes": [
+    "tripo_node_a2c7b654-b225-4f4d-9d04-c8d7d752252c"
+   ],
+   "materials": [
+    "tripo_material_a2c7b654-b225-4f4d-9d04-c8d7d752252c"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "pancreas.glb",
+   "bytes": 4848556,
+   "triangles": 346596,
+   "compression": "meshopt",
+   "textures": 3,
+   "meshes": [
+    "tripo_node_28f9ac4d-a7ee-4a69-acaa-c6201ef7be03"
+   ],
+   "nodes": [
+    "tripo_node_28f9ac4d-a7ee-4a69-acaa-c6201ef7be03"
+   ],
+   "materials": [
+    "tripo_material_28f9ac4d-a7ee-4a69-acaa-c6201ef7be03"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "pharynx.glb",
+   "bytes": 475412,
+   "triangles": 73476,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "SuperiorPharyngealConstrictor",
+    "MiddlePharyngealConstrictor",
+    "InferiorPharyngealConstrictor",
+    "Stylopharyngeus",
+    "Palatopharyngeus"
+   ],
+   "nodes": [
+    "Pharynx_Specimen",
+    "SuperiorPharyngealConstrictor",
+    "MiddlePharyngealConstrictor",
+    "InferiorPharyngealConstrictor",
+    "Stylopharyngeus",
+    "Palatopharyngeus"
+   ],
+   "materials": [
+    "SuperiorPharyngealConstrictor",
+    "MiddlePharyngealConstrictor",
+    "InferiorPharyngealConstrictor",
+    "Stylopharyngeus",
+    "Palatopharyngeus"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "rectum.glb",
+   "bytes": 24864,
+   "triangles": 2850,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Rectum",
+    "ExternalAnalSphincter_Right",
+    "ExternalAnalSphincter_Left"
+   ],
+   "nodes": [
+    "Rectum_Specimen",
+    "Rectum",
+    "ExternalAnalSphincter_Right",
+    "ExternalAnalSphincter",
+    "ExternalAnalSphincter_Left"
+   ],
+   "materials": [
+    "Rectum",
+    "Muscle"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "salivary-glands.glb",
+   "bytes": 472516,
+   "triangles": 71629,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "ParotidGland_Left",
+    "ParotidGland_Right",
+    "SubmandibularGland_Left",
+    "SubmandibularGland_Right",
+    "SublingualGland_Left",
+    "SublingualGland_Right",
+    "FacialSkeleton_Context",
+    "SkinOfHead_Context"
+   ],
+   "nodes": [
+    "SalivaryGlands_Specimen",
+    "ParotidGland_Left",
+    "ParotidGland_Right",
+    "SubmandibularGland_Left",
+    "SubmandibularGland_Right",
+    "SublingualGland_Left",
+    "SublingualGland_Right",
+    "FacialSkeleton_Context",
+    "SkinOfHead_Context"
+   ],
+   "materials": [
+    "ParotidGland_Left",
+    "SubmandibularGland_Left",
+    "SublingualGland_Left",
+    "FacialSkeleton_Context",
+    "SkinOfHead_Context"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "skin.glb",
+   "bytes": 5789160,
+   "triangles": 356333,
+   "compression": "meshopt",
+   "textures": 3,
+   "meshes": [
+    "tripo_node_e5876caf-7f3d-4121-9468-4d7c567ae73f"
+   ],
+   "nodes": [
+    "tripo_node_e5876caf-7f3d-4121-9468-4d7c567ae73f"
+   ],
+   "materials": [
+    "tripo_material_e5876caf-7f3d-4121-9468-4d7c567ae73f"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "small-intestine.glb",
+   "bytes": 112024,
+   "triangles": 15770,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Duodenum",
+    "Jejunum",
+    "Ileum"
+   ],
+   "nodes": [
+    "SmallIntestine_Specimen",
+    "Duodenum",
+    "Jejunum",
+    "Ileum"
+   ],
+   "materials": [
+    "Duodenum",
+    "Jejunum",
+    "Ileum"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "spleen.glb",
+   "bytes": 92976,
+   "triangles": 13219,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Spleen",
+    "SplenicArtery",
+    "SplenicVein"
+   ],
+   "nodes": [
+    "Spleen_Specimen",
+    "Spleen",
+    "SplenicArtery",
+    "SplenicVein"
+   ],
+   "materials": [
+    "Spleen",
+    "SplenicArtery",
+    "SplenicVein"
+   ],
+   "animations": [],
+   "morphTargets": []
+  },
+  {
+   "source": "library",
+   "file": "stomach.glb",
+   "bytes": 14768,
+   "triangles": 1810,
+   "compression": "meshopt",
+   "textures": 0,
+   "meshes": [
+    "Stomach"
+   ],
+   "nodes": [
+    "Stomach_Specimen",
+    "Stomach"
+   ],
+   "materials": [
+    "Stomach"
+   ],
+   "animations": [],
+   "morphTargets": []
+  }
+ ]
+}

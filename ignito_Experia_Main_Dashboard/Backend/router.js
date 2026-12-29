@@ -11,6 +11,21 @@ import {
   internalDownloadLabFileHandler,
 } from "./handlers/labDetails.js";
 import { loginHandler, meHandler, getProfileHandler, updateProfileHandler } from "./handlers/auth.js";
+import {
+  recoveryRateLimiter,
+  resetWithCodeHandler,
+  resetWithTotpHandler,
+  requestResetHandler,
+  resetWithApprovalHandler,
+  getRecoveryStatusHandler,
+  regenerateCodesHandler,
+  setupTotpHandler,
+  confirmTotpHandler,
+  disableTotpHandler,
+  listResetRequestsHandler,
+  approveResetRequestHandler,
+  rejectResetRequestHandler,
+} from "./handlers/passwordRecovery.js";
 
 import {
   labsAdminListHandler,
@@ -75,6 +90,22 @@ export function setupRoutes(app, apiPrefix) {
   router.get("/auth/me", authMiddleware, meHandler);
   router.get("/admin/profile", authMiddleware, getProfileHandler);
   router.put("/admin/profile", authMiddleware, updateProfileHandler);
+
+  // ── Non-Email / Non-SMS Password Recovery (Owner & Tenant Admin) ──
+  router.post("/auth/recovery/reset-with-code", recoveryRateLimiter, resetWithCodeHandler);
+  router.post("/auth/recovery/reset-with-totp", recoveryRateLimiter, resetWithTotpHandler);
+  router.post("/auth/recovery/request-reset", recoveryRateLimiter, requestResetHandler);
+  router.post("/auth/recovery/reset-with-approval", recoveryRateLimiter, resetWithApprovalHandler);
+
+  router.get("/admin/recovery/status", authMiddleware, requireOwner, getRecoveryStatusHandler);
+  router.post("/admin/recovery/codes/regenerate", authMiddleware, requireOwner, regenerateCodesHandler);
+  router.post("/admin/recovery/totp/setup", authMiddleware, requireOwner, setupTotpHandler);
+  router.post("/admin/recovery/totp/confirm", authMiddleware, requireOwner, confirmTotpHandler);
+  router.post("/admin/recovery/totp/disable", authMiddleware, requireOwner, disableTotpHandler);
+
+  router.get("/admin/password-reset-requests", authMiddleware, requireOwner, listResetRequestsHandler);
+  router.post("/admin/password-reset-requests/:id/approve", authMiddleware, requireOwner, approveResetRequestHandler);
+  router.post("/admin/password-reset-requests/:id/reject", authMiddleware, requireOwner, rejectResetRequestHandler);
 
   // ── Executive Dashboard Real Stats (Direct Students & Lab Purchases) ──
   router.get("/admin/dashboard/stats", authMiddleware, dashboardStatsHandler);

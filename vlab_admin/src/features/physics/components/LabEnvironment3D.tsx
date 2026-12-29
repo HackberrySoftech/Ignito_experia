@@ -1,7 +1,8 @@
 /** Bright university-level 3D Physics Laboratory Room + Interactive 8-Branch Workstation Hall. */
 import React, { useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { ContactShadows, Grid, Html, OrbitControls } from '@react-three/drei'
+import { ContactShadows, Grid, OrbitControls } from '@react-three/drei'
+import { SceneHtml as Html } from '@/components/lab-shell/SceneHtml'
 import type { PhysicsCategory } from '../types'
 
 export function LabRoomShell({ benchWidth = 10, benchDepth = 4.4 }: { benchWidth?: number; benchDepth?: number }) {
@@ -108,8 +109,8 @@ export function MainPhysicsHall3D({ categories, onSelectBranch }: { categories: 
   ]
 
   return (
-    <div className="relative h-[460px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
-      <Canvas shadows camera={{ position: [0, 5.2, 9.8], fov: 44 }}>
+    <div className="relative h-[max(420px,calc(100svh-13rem))] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+      <Canvas shadows camera={{ position: [0, 7.4, 14], fov: 44 }}>
         <LabLighting />
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
           <planeGeometry args={[28, 22]} />
@@ -220,7 +221,7 @@ export function MainPhysicsHall3D({ categories, onSelectBranch }: { categories: 
             </group>
           )
         })}
-        <OrbitControls makeDefault enableDamping dampingFactor={0.08} minDistance={4} maxDistance={16} maxPolarAngle={Math.PI / 2.08} target={[0, 0.9, 0]} />
+        <OrbitControls makeDefault enableDamping dampingFactor={0.08} minDistance={4} maxDistance={20} maxPolarAngle={Math.PI / 2.08} target={[0, 0.6, 1.2]} />
       </Canvas>
       <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-white/90 px-3 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm">
         Drag to orbit · Scroll to zoom · Click any 3D workstation to enter

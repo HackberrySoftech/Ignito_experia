@@ -82,10 +82,10 @@ export function PeriodicTable({ initial, onOpen, onAdd, trendOf, compact = false
       </div>
       <p role='status' className='sr-only'>{shown.size} elements match</p>
       {filtered && !shown.size && <p className='text-sm text-muted-foreground'>No element matches these filters.</p>}
-      <div className={selected && !compact ? 'grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]' : 'space-y-4'}>
+      <div className={selected && !compact ? 'grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,1fr)_360px]' : 'space-y-4'}>
         <div className='min-w-0 space-y-3'>
           <div className='overflow-x-auto pb-2'>
-            <div className='chem-table' role='group' aria-label='Periodic table of 118 elements'>
+            <div className='chem-table' data-narrow={Boolean(selected) && !compact} role='group' aria-label='Periodic table of 118 elements'>
               {ELEMENTS.map((e) => {
                 const { row, column } = gridPosition(e)
                 return (

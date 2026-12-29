@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { Gauge, Pause, Play, RotateCcw, Save, ShieldCheck, SkipForward, Undo2 } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, Gauge, Pause, Play, RotateCcw, Save, ShieldCheck, SkipForward, Undo2 } from 'lucide-react'
 import { applyAction, createWorld } from '@chemistry/engine/SimulationEngine.js'
 import { liquidView } from '@chemistry/engine/LiquidVisualizationEngine.js'
 import { chemistryApi } from '../api'
@@ -114,16 +114,16 @@ function SaveDialog({ onClose, onSaved }) {
   return <Modal title='Save this workspace' onClose={onClose}><form onSubmit={save} className='space-y-3'><Field label='Name'><input required maxLength={120} className={field} value={name} onChange={(e) => setName(e.target.value)} /></Field><p className='text-xs text-muted-foreground'>A workspace with the same name is replaced.</p>{state && state !== 'saving' && <p role='alert' className='text-sm text-red-800'>{state}</p>}<button disabled={state === 'saving'} className={primary}>Save</button></form></Modal>
 }
 
+const STATION_NAMES = { hotplate: 'Hot plate', mantle: 'Heating mantle', waterbath: 'Water bath', burner: 'Bunsen burner', titration: 'Titration stirrer' }
 /** Accessible list of everything on the bench; the 3D view offers the same selection. */
 function BenchList({ selected, onSelect }) {
   const { world } = useLab((s) => s.run)
   const stations = ['hotplate', 'mantle', 'waterbath', 'burner', 'titration']
-  const NAMES = { hotplate: 'Hot plate', mantle: 'Heating mantle', waterbath: 'Water bath', burner: 'Bunsen burner', titration: 'Titration stirrer' }
   const button = (kind, id, text, extra) => <button key={id} type='button' aria-pressed={selected?.kind === kind && selected.id === id} onClick={() => onSelect({ kind, id })} className='rounded-md border bg-white px-2 py-1 text-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:font-semibold'>{text}{extra}</button>
   return (
     <div className='flex flex-wrap gap-1.5 border-t bg-white px-3 py-2' role='group' aria-label='On the bench'>
       {world.order.map((id) => button('vessel', id, world.vessels[id].label))}
-      {stations.map((id) => button('station', id, NAMES[id], world.stations[id].on ? ` · ${Math.round(world.stations[id].tempC)} °C` : ''))}
+      {stations.map((id) => button('station', id, STATION_NAMES[id], world.stations[id].on ? ` · ${Math.round(world.stations[id].tempC)} °C` : ''))}
     </div>
   )
 }
@@ -142,6 +142,25 @@ function Shelf({ bottles, onPick, onDrag }) {
     </div>
   )
 }
+
+/** A panel beside the bench. On wide screens it folds to a thin strip, so the 3D view gets the room. */
+function SidePanel({ name, side, selected, className, children }) {
+  const key = `chemistry-panel-${name}`
+  const [open, setOpen] = useState(() => localStorage.getItem(key) !== 'folded')
+  const fold = (v) => { setOpen(v); localStorage.setItem(key, v ? 'open' : 'folded') }
+  const Hide = side === 'left' ? ChevronsLeft : ChevronsRight, Show = side === 'left' ? ChevronsRight : ChevronsLeft
+  return (
+    <>
+      {!open && <button type='button' aria-expanded={false} title={`Show ${name}`} onClick={() => fold(true)} className={`hidden w-9 shrink-0 flex-col items-center gap-2 bg-white py-3 text-xs font-medium text-slate-700 hover:bg-slate-100 lg:flex ${side === 'left' ? 'border-r' : 'order-3 border-l'}`}><Show className='h-4 w-4' /><span className={`[writing-mode:vertical-rl] ${selected ? 'font-semibold text-primary' : ''}`}>{name}{selected && `: ${selected}`}</span></button>}
+      <aside aria-label={name} className={`shrink-0 p-3 lg:min-h-0 lg:overflow-y-auto ${side === 'left' ? 'order-2 border-r lg:order-none' : 'order-3 border-l'} ${open ? '' : 'lg:hidden'} ${className}`}>
+        <button type='button' aria-expanded title={`Hide ${name}`} aria-label={`Hide ${name}`} onClick={() => fold(false)} className='float-right -mt-1 -mr-1 hidden rounded-md p-1.5 text-slate-500 hover:bg-slate-100 lg:block'><Hide className='h-4 w-4' /></button>
+        {children}
+      </aside>
+    </>
+  )
+}
+const LEFT = 'lg:w-[210px] xl:w-[230px] 2xl:w-[270px]', RIGHT = 'lg:w-[270px] xl:w-[290px] 2xl:w-[340px]'
+const LAYOUT = 'flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden'
 
 function BenchView({ bottles }) {
   const run = useLab((s) => s.run), selected = useLab((s) => s.selected), fx = useLab((s) => s.fx), pick = useLab((s) => s.pick)
@@ -164,19 +183,19 @@ function BenchView({ bottles }) {
     select({ kind: 'vessel', id })
   }
   return (
-    <div className='grid min-h-0 flex-1 auto-rows-max overflow-y-auto lg:auto-rows-[minmax(0,1fr)] lg:grid-cols-[270px_minmax(0,1fr)_340px] lg:overflow-hidden'>
-      <aside className='order-2 space-y-5 border-r p-3 lg:order-none lg:min-w-0 lg:overflow-y-auto'>{experiment.id && <Guide />}<Shelf bottles={bottles} onPick={(id) => addChemical(id)} onDrag={setDragChemical} /></aside>
-      <div className='order-1 flex min-h-0 flex-col lg:order-none'>
+    <div className={LAYOUT}>
+      <SidePanel name={experiment.id ? 'Steps and chemicals' : 'Chemicals'} side='left' className={`space-y-5 ${LEFT}`}>{experiment.id && <Guide />}<Shelf bottles={bottles} onPick={(id) => addChemical(id)} onDrag={setDragChemical} /></SidePanel>
+      <div className='order-1 flex shrink-0 flex-col lg:order-none lg:min-h-0 lg:min-w-0 lg:flex-1'>
         <div className='relative h-[48vh] min-h-72 lg:h-auto lg:flex-1'>
           <Notice />
           <Suspense fallback={<Loading>Preparing the bench…</Loading>}>
             <Bench run={run} selected={current} fx={fx} bottles={bottles} dragChemical={dragChemical} onSelect={select} onPickChemical={(id) => addChemical(id)} onDropChemical={(c, v) => addChemical(c, v)} onDropVessel={dropVessel} onWear={() => dispatch({ type: 'putOnSafety' })} onRefuse={(m) => notify('invalid', m)} />
           </Suspense>
-          {!world.order.length && <p className='pointer-events-none absolute inset-x-0 bottom-16 mx-auto w-fit rounded-md border bg-white/95 px-3 py-2 text-sm shadow'>Add glassware above, then drag a chemical into it.</p>}
+          {!world.order.length && <p className='pointer-events-none absolute inset-x-0 top-14 mx-auto w-fit rounded-md border bg-white/95 px-3 py-2 text-sm shadow'>Add glassware above, then drag a chemical into it.</p>}
         </div>
         <BenchList selected={current} onSelect={select} />
       </div>
-      <aside className='order-3 border-l p-3 lg:order-none lg:overflow-y-auto'>
+      <SidePanel name='Details' side='right' selected={current && (current.kind === 'vessel' ? world.vessels[current.id].label : STATION_NAMES[current.id] || 'equipment')} className={RIGHT}>
         {!current ? <><p className='mb-3 text-sm text-muted-foreground'>Select a container or a station.</p><ReactionReport report={world.lastReport} /></> : current.kind === 'station' ? <StationPanel id={current.id} /> : (
           <>
             <h2 className='mb-2 font-semibold'>{world.vessels[current.id].label}</h2>
@@ -184,7 +203,7 @@ function BenchView({ bottles }) {
             {tab === 'controls' ? <VesselControls key={current.id} id={current.id} /> : <div className='space-y-4'><Observation id={current.id} />{world.lastReport?.vesselId === current.id && <div className='border-t pt-3'><h3 className='mb-1.5 text-sm font-semibold'>Last operation</h3><ReactionReport report={world.lastReport} /></div>}</div>}
           </>
         )}
-      </aside>
+      </SidePanel>
       {dialog?.kind === 'add' && <Modal title='Add a chemical' onClose={close}><AddChemical chemicalId={dialog.chemicalId} vesselId={dialog.vesselId} onDone={() => { setDialog(null); setTab('observe') }} /></Modal>}
       {dialog?.kind === 'pour' && world.vessels[dialog.fromId] && <Modal title={`Pour from ${world.vessels[dialog.fromId].label}`} onClose={close}><Transfer fromId={dialog.fromId} toId={dialog.toId} onDone={() => { setDialog(null); select({ kind: 'vessel', id: dialog.toId }); setTab('observe') }} /></Modal>}
     </div>
@@ -195,9 +214,9 @@ const StationPanel = ({ id }) => ['hotplate', 'mantle', 'waterbath', 'burner', '
 function SpecialView({ workspace }) {
   const View = SPECIAL[workspace]
   return (
-    <div className='grid min-h-0 flex-1 auto-rows-max overflow-y-auto lg:auto-rows-[minmax(0,1fr)] lg:grid-cols-[270px_minmax(0,1fr)] lg:overflow-hidden'>
-      <aside className='order-2 border-r p-3 lg:order-none lg:overflow-y-auto'><Guide /></aside>
-      <div className='relative order-1 min-h-0 lg:order-none'><Notice /><View /></div>
+    <div className={LAYOUT}>
+      <SidePanel name='Steps' side='left' className={LEFT}><Guide /></SidePanel>
+      <div className='relative order-1 shrink-0 lg:order-none lg:min-h-0 lg:min-w-0 lg:flex-1'><Notice /><View /></div>
     </div>
   )
 }

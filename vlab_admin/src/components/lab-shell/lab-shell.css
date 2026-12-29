@@ -1,0 +1,35 @@
+/* The laboratories are always light: white surfaces with the portal's red, whatever the portal theme. */
+.chem, .lab-theme {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #14202e;
+  --popover: #ffffff;
+  --popover-foreground: #14202e;
+  --primary: #be2126;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #14202e;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #fef2f2;
+  --accent-foreground: #8f191d;
+  --destructive: #c03232;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #be2126;
+  /* The 3D simulations are shared with other labs and use teal; inside a laboratory they follow the portal. */
+  --color-teal-50: #fef2f2;
+  --color-teal-100: #fde3e4;
+  --color-teal-200: #f9c6c8;
+  --color-teal-300: #f09ea1;
+  --color-teal-400: #dd6a6e;
+  --color-teal-500: #be2126;
+  --color-teal-600: #be2126;
+  --color-teal-700: #a51c21;
+  --color-teal-800: #8f191d;
+  --color-teal-900: #6f1417;
+  background: var(--background);
+  color: var(--foreground);
+}

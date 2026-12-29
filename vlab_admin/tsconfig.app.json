@@ -20,7 +20,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@chemistry/*": ["../backend/chemistry/*"],
-      "@science/*": ["../backend/science/*"]
+      "@science/*": ["../backend/science/*"],
+      "@biology/*": ["../backend/biology/*"]
     },
 
     /* Linting */

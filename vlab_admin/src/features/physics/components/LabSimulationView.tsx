@@ -26,19 +26,19 @@ export function LabSimulationView({ experiment, onBack }: { experiment: PhysicsE
   const t = experiment.theory
   const instruments = experiment.metadata?.instruments ?? experiment.config?.instruments ?? []
   return (
-    <div className='flex h-full min-h-[640px] flex-col gap-3'>
+    <div className='flex min-h-full flex-col lg:h-full lg:min-h-[640px] gap-3'>
       <div className='flex flex-wrap items-center gap-2'>
-        <Button variant='ghost' size='sm' className='h-8 px-2 text-xs' onClick={onBack}><ArrowLeft className='mr-1 h-3.5 w-3.5' />Experiments</Button>
+        {tab !== 'simulator' && <Button variant='ghost' size='sm' className='h-8 px-2 text-xs' onClick={onBack}><ArrowLeft className='mr-1 h-3.5 w-3.5' />Experiments</Button>}
         <Badge variant='outline' className='text-[10px]' style={{ borderColor: experiment.accentColor, color: experiment.accentColor }}>{experiment.categoryName}</Badge>
         <Badge variant='outline' className='text-[10px]'>{experiment.difficulty}</Badge>
         <Badge variant='outline' className='text-[10px]'>{experiment.durationMinutes} min</Badge>
-        <div className='ml-auto inline-flex rounded-lg border border-border bg-card p-0.5' role='tablist'>
-          {TABS.map((x) => <button key={x.key} type='button' role='tab' aria-selected={tab === x.key} onClick={() => setTab(x.key)} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === x.key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{x.label}</button>)}
+        <div className='inline-flex max-w-full overflow-x-auto rounded-lg sm:ml-auto border border-border bg-card p-0.5' role='tablist'>
+          {TABS.map((x) => <button key={x.key} type='button' role='tab' aria-selected={tab === x.key} onClick={() => setTab(x.key)} className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold ${tab === x.key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{x.label}</button>)}
         </div>
       </div>
 
       {tab === 'simulator' ? (
-        <div className='min-h-[600px] flex-1 overflow-hidden rounded-xl border border-border bg-white' style={{ height: 'calc(100vh - 190px)' }}>
+        <div className='min-h-[560px] flex-1 overflow-hidden rounded-xl border border-border bg-white'>
           <SciencePlayer simId={simId} mode={mode} onBack={onBack} />
         </div>
       ) : (

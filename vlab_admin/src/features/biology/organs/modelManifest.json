@@ -1,0 +1,730 @@
+{
+ "models": [
+  {
+   "name": "anus",
+   "file": "anus.glb",
+   "path": "vlab_admin/public/glb_biology/anus.glb",
+   "organ": "anus",
+   "diseaseVariant": null,
+   "sizeKB": 14,
+   "triangles": 1166,
+   "meshes": [
+    "ExternalAnalSphincter_Left",
+    "ExternalAnalSphincter_Right",
+    "DistalRectum_Context"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "ExternalAnalSphincter_Left",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "DistalRectum_Context",
+     "maps": [],
+     "transparent": true
+    }
+   ]
+  },
+  {
+   "name": "appendix",
+   "file": "appendix.glb",
+   "path": "vlab_admin/public/glb_biology/appendix.glb",
+   "organ": "appendix",
+   "diseaseVariant": null,
+   "sizeKB": 29,
+   "triangles": 3340,
+   "meshes": [
+    "VermiformAppendix",
+    "Mesoappendix",
+    "Caecum_AscendingColon_Cropped",
+    "DistalIleum"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Appendix",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Mesoappendix",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Colon",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Ileum",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "female",
+   "file": "body/female.glb",
+   "path": "vlab_admin/public/glb_biology/body/female.glb",
+   "organ": "full body (female)",
+   "diseaseVariant": null,
+   "sizeKB": 2085,
+   "triangles": 323850,
+   "meshes": [
+    "Region_brain",
+    "Region_eyeball",
+    "Region_salivary-glands",
+    "Region_pharynx",
+    "Region_esophagus",
+    "Region_heart",
+    "Region_lungs",
+    "Region_liver",
+    "Region_gallbladder",
+    "Region_stomach",
+    "Region_spleen",
+    "Region_pancreas",
+    "Region_kidneys",
+    "Region_small-intestine",
+    "Region_large-intestine",
+    "Region_appendix",
+    "Region_rectum",
+    "Region_anus",
+    "Region_skin",
+    "Reference_Anatomy"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "region-brain",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "region-skin",
+     "maps": [],
+     "transparent": true
+    },
+    {
+     "name": "reference-anatomy",
+     "maps": [],
+     "transparent": true
+    }
+   ]
+  },
+  {
+   "name": "male",
+   "file": "body/male.glb",
+   "path": "vlab_admin/public/glb_biology/body/male.glb",
+   "organ": "full body (male)",
+   "diseaseVariant": null,
+   "sizeKB": 1899,
+   "triangles": 290578,
+   "meshes": [
+    "Region_brain",
+    "Region_eyeball",
+    "Region_salivary-glands",
+    "Region_pharynx",
+    "Region_esophagus",
+    "Region_heart",
+    "Region_lungs",
+    "Region_liver",
+    "Region_gallbladder",
+    "Region_stomach",
+    "Region_spleen",
+    "Region_pancreas",
+    "Region_kidneys",
+    "Region_small-intestine",
+    "Region_large-intestine",
+    "Region_appendix",
+    "Region_rectum",
+    "Region_anus",
+    "Region_skin",
+    "Reference_Anatomy"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "region-brain",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "region-skin",
+     "maps": [],
+     "transparent": true
+    },
+    {
+     "name": "reference-anatomy",
+     "maps": [],
+     "transparent": true
+    }
+   ]
+  },
+  {
+   "name": "brain",
+   "file": "brain.glb",
+   "path": "vlab_admin/public/glb_biology/brain.glb",
+   "organ": "brain",
+   "diseaseVariant": null,
+   "sizeKB": 2510,
+   "triangles": 377692,
+   "meshes": [
+    "tripo_node_938185c2-e59c-4f52-8e5e-bb526af0889b"
+   ],
+   "animations": [],
+   "textures": 3,
+   "materials": [
+    {
+     "name": "tripo_material_938185c2-e59c-4f52-8e5e-bb526af0889b",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "normal"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "duodenum",
+   "file": "duodenum.glb",
+   "path": "vlab_admin/public/glb_biology/duodenum.glb",
+   "organ": "duodenum",
+   "diseaseVariant": null,
+   "sizeKB": 30,
+   "triangles": 1860,
+   "meshes": [
+    "Duodenum"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Duodenum",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "esophagus",
+   "file": "esophagus.glb",
+   "path": "vlab_admin/public/glb_biology/esophagus.glb",
+   "organ": "esophagus",
+   "diseaseVariant": null,
+   "sizeKB": 6,
+   "triangles": 578,
+   "meshes": [
+    "Esophagus"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Esophagus",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "eyeball",
+   "file": "eyeball.glb",
+   "path": "vlab_admin/public/glb_biology/eyeball.glb",
+   "organ": "eyeball",
+   "diseaseVariant": null,
+   "sizeKB": 2152,
+   "triangles": 320250,
+   "meshes": [
+    "tripo_node_ebf243bf-d3b6-4331-9960-3b03130a2b84"
+   ],
+   "animations": [],
+   "textures": 3,
+   "materials": [
+    {
+     "name": "tripo_material_ebf243bf-d3b6-4331-9960-3b03130a2b84",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "normal"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "gallbladder",
+   "file": "gallbladder.glb",
+   "path": "vlab_admin/public/glb_biology/gallbladder.glb",
+   "organ": "gallbladder",
+   "diseaseVariant": null,
+   "sizeKB": 21,
+   "triangles": 2674,
+   "meshes": [
+    "Gallbladder",
+    "CysticDuct"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Gallbladder",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "CysticDuct",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "heart",
+   "file": "heart.glb",
+   "path": "vlab_admin/public/glb_biology/heart.glb",
+   "organ": "heart",
+   "diseaseVariant": null,
+   "sizeKB": 3243,
+   "triangles": 386597,
+   "meshes": [
+    "tripo_node_9c16954f-d29a-4a4b-baf4-ba02eda23201"
+   ],
+   "animations": [],
+   "textures": 3,
+   "materials": [
+    {
+     "name": "tripo_mat_9c16954f-d29a-4a4b-baf4-ba02eda23201",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "normal"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "intestine",
+   "file": "intestine.glb",
+   "path": "vlab_admin/public/glb_biology/intestine.glb",
+   "organ": "intestine",
+   "diseaseVariant": null,
+   "sizeKB": 1934,
+   "triangles": 308748,
+   "meshes": [
+    "tripo_node_62b379d0-ce68-4c4f-9391-eb1f11136f30"
+   ],
+   "animations": [],
+   "textures": 1,
+   "materials": [
+    {
+     "name": "tripo_material_62b379d0-ce68-4c4f-9391-eb1f11136f30",
+     "maps": [
+      "baseColor"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "kidneys",
+   "file": "kidneys.glb",
+   "path": "vlab_admin/public/glb_biology/kidneys.glb",
+   "organ": "kidneys",
+   "diseaseVariant": null,
+   "sizeKB": 2139,
+   "triangles": 327452,
+   "meshes": [
+    "tripo_node_e5de9656-5b36-4996-8f10-3690a202b494"
+   ],
+   "animations": [],
+   "textures": 3,
+   "materials": [
+    {
+     "name": "tripo_material_e5de9656-5b36-4996-8f10-3690a202b494",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "normal"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "large-intestine",
+   "file": "large-intestine.glb",
+   "path": "vlab_admin/public/glb_biology/large-intestine.glb",
+   "organ": "large intestine",
+   "diseaseVariant": null,
+   "sizeKB": 104,
+   "triangles": 14930,
+   "meshes": [
+    "Caecum_AscendingColon",
+    "TransverseColon",
+    "DescendingColon_SigmoidColon",
+    "Rectum",
+    "VermiformAppendix"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Caecum_AscendingColon",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "TransverseColon",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "DescendingColon_SigmoidColon",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Rectum",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "VermiformAppendix",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "liver",
+   "file": "liver.glb",
+   "path": "vlab_admin/public/glb_biology/liver.glb",
+   "organ": "liver",
+   "diseaseVariant": null,
+   "sizeKB": 554,
+   "triangles": 91406,
+   "meshes": [
+    "Liver_RightLobe",
+    "Liver_LeftLobe",
+    "Liver_CaudateLobe",
+    "HepaticPortalVein"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Liver_RightLobe",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Liver_LeftLobe",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Liver_CaudateLobe",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "PortalVein",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "lungs",
+   "file": "lungs.glb",
+   "path": "vlab_admin/public/glb_biology/lungs.glb",
+   "organ": "lungs",
+   "diseaseVariant": null,
+   "sizeKB": 4352,
+   "triangles": 350772,
+   "meshes": [
+    "tripo_node_a2c7b654-b225-4f4d-9d04-c8d7d752252c"
+   ],
+   "animations": [],
+   "textures": 3,
+   "materials": [
+    {
+     "name": "tripo_material_a2c7b654-b225-4f4d-9d04-c8d7d752252c",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "normal"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "pancreas",
+   "file": "pancreas.glb",
+   "path": "vlab_admin/public/glb_biology/pancreas.glb",
+   "organ": "pancreas",
+   "diseaseVariant": null,
+   "sizeKB": 4735,
+   "triangles": 346596,
+   "meshes": [
+    "tripo_node_28f9ac4d-a7ee-4a69-acaa-c6201ef7be03"
+   ],
+   "animations": [],
+   "textures": 3,
+   "materials": [
+    {
+     "name": "tripo_material_28f9ac4d-a7ee-4a69-acaa-c6201ef7be03",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "normal"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "pharynx",
+   "file": "pharynx.glb",
+   "path": "vlab_admin/public/glb_biology/pharynx.glb",
+   "organ": "pharynx",
+   "diseaseVariant": null,
+   "sizeKB": 464,
+   "triangles": 73476,
+   "meshes": [
+    "SuperiorPharyngealConstrictor",
+    "MiddlePharyngealConstrictor",
+    "InferiorPharyngealConstrictor",
+    "Stylopharyngeus",
+    "Palatopharyngeus"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "SuperiorPharyngealConstrictor",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "MiddlePharyngealConstrictor",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "InferiorPharyngealConstrictor",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Stylopharyngeus",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Palatopharyngeus",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "rectum",
+   "file": "rectum.glb",
+   "path": "vlab_admin/public/glb_biology/rectum.glb",
+   "organ": "rectum",
+   "diseaseVariant": null,
+   "sizeKB": 24,
+   "triangles": 2850,
+   "meshes": [
+    "Rectum",
+    "ExternalAnalSphincter_Right",
+    "ExternalAnalSphincter_Left"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Rectum",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Muscle",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "salivary-glands",
+   "file": "salivary-glands.glb",
+   "path": "vlab_admin/public/glb_biology/salivary-glands.glb",
+   "organ": "salivary glands",
+   "diseaseVariant": null,
+   "sizeKB": 461,
+   "triangles": 71629,
+   "meshes": [
+    "ParotidGland_Left",
+    "ParotidGland_Right",
+    "SubmandibularGland_Left",
+    "SubmandibularGland_Right",
+    "SublingualGland_Left",
+    "SublingualGland_Right",
+    "FacialSkeleton_Context",
+    "SkinOfHead_Context"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "ParotidGland_Left",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "SubmandibularGland_Left",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "SublingualGland_Left",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "FacialSkeleton_Context",
+     "maps": [],
+     "transparent": true
+    },
+    {
+     "name": "SkinOfHead_Context",
+     "maps": [],
+     "transparent": true
+    }
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "skin.glb",
+   "path": "vlab_admin/public/glb_biology/skin.glb",
+   "organ": "skin",
+   "diseaseVariant": null,
+   "sizeKB": 5653,
+   "triangles": 356333,
+   "meshes": [
+    "tripo_node_e5876caf-7f3d-4121-9468-4d7c567ae73f"
+   ],
+   "animations": [],
+   "textures": 3,
+   "materials": [
+    {
+     "name": "tripo_material_e5876caf-7f3d-4121-9468-4d7c567ae73f",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "normal"
+     ],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "small-intestine",
+   "file": "small-intestine.glb",
+   "path": "vlab_admin/public/glb_biology/small-intestine.glb",
+   "organ": "small intestine",
+   "diseaseVariant": null,
+   "sizeKB": 109,
+   "triangles": 15770,
+   "meshes": [
+    "Duodenum",
+    "Jejunum",
+    "Ileum"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Duodenum",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Jejunum",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "Ileum",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "spleen",
+   "file": "spleen.glb",
+   "path": "vlab_admin/public/glb_biology/spleen.glb",
+   "organ": "spleen",
+   "diseaseVariant": null,
+   "sizeKB": 91,
+   "triangles": 13219,
+   "meshes": [
+    "Spleen",
+    "SplenicArtery",
+    "SplenicVein"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Spleen",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "SplenicArtery",
+     "maps": [],
+     "transparent": false
+    },
+    {
+     "name": "SplenicVein",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  },
+  {
+   "name": "stomach",
+   "file": "stomach.glb",
+   "path": "vlab_admin/public/glb_biology/stomach.glb",
+   "organ": "stomach",
+   "diseaseVariant": null,
+   "sizeKB": 14,
+   "triangles": 1810,
+   "meshes": [
+    "Stomach"
+   ],
+   "animations": [],
+   "textures": 0,
+   "materials": [
+    {
+     "name": "Stomach",
+     "maps": [],
+     "transparent": false
+    }
+   ]
+  }
+ ]
+}

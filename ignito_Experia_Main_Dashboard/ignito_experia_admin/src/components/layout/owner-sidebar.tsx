@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import {
   Atom, BarChart3, Building2, ChevronRight, CreditCard,
-  FlaskConical, FolderTree, LayoutDashboard, LogOut, Receipt,
+  FlaskConical, FolderTree, KeyRound, LayoutDashboard, LogOut, Receipt,
   TrendingUp, User, ChevronsUpDown
 } from 'lucide-react'
 import { useAuthStore } from '@/stores/auth-store'
@@ -60,6 +60,7 @@ const NAV_ITEMS = [
   {
     group: 'Account',
     items: [
+      { icon: KeyRound, label: 'Reset Requests', to: '/reset-requests' },
       { icon: User, label: 'Profile', to: '/profile' },
     ],
   },

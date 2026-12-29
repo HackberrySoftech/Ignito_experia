@@ -245,7 +245,7 @@ export function Stations({ world, ds, rows, target, selected, onSelect, onWear }
       <Rack rows={rows} />
       <SafetyKit worn={world.safety} onWear={onWear} />
       {Object.entries(STATION_AT).map(([id, at]) => (target?.station === id || (selected?.kind === 'station' && selected.id === id)) && (
-        <mesh key={id} position={[at.x, 0.02, at.z]} rotation-x={-Math.PI / 2} raycast={none}><ringGeometry args={[0.98, 1.06, 48]} /><meshBasicMaterial color={target?.station === id ? (target.ok ? '#0b8f5a' : '#c03232') : '#1b5fbe'} /></mesh>
+        <mesh key={id} position={[at.x, 0.02, at.z]} rotation-x={-Math.PI / 2} raycast={none}><ringGeometry args={[0.98, 1.06, 48]} /><meshBasicMaterial color={target?.station === id ? (target.ok ? '#0b8f5a' : '#c03232') : '#334155'} /></mesh>
       ))}
     </group>
   )

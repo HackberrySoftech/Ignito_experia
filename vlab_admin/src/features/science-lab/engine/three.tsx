@@ -1,7 +1,7 @@
 /** Reusable 3D building blocks: vector arrows, labels, lab bench, glass, dragging in a plane. */
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useThree, type ThreeEvent } from '@react-three/fiber'
-import { Html } from '@react-three/drei'
+import { SceneHtml as Html } from '@/components/lab-shell/SceneHtml'
 import * as THREE from 'three'
 import { useSim } from './core'
 

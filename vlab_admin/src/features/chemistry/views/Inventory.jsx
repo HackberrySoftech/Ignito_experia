@@ -39,14 +39,14 @@ export function Inventory({ onUse }) {
   return (
     <Page title='Chemical inventory' intro='Search the stock, read the properties and hazards, and put substances on your shelf in the workspace.'>
       <div className='flex flex-wrap gap-2'>
-        <input aria-label='Search chemicals' className={`${field} max-w-md flex-1`} placeholder='Search name, formula or CAS number' value={f.query} onChange={set('query')} />
-        <select aria-label='Category' className={fieldAuto} value={f.category} onChange={set('category')}><option value=''>All categories</option>{Object.entries(CHEMICAL_CATEGORIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <select aria-label='Form' className={fieldAuto} value={f.form} onChange={set('form')}><option value=''>All forms</option>{Object.entries(FORMS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <select aria-label='Hazard' className={fieldAuto} value={f.hazard} onChange={set('hazard')}><option value=''>All hazards</option>{Object.entries(GHS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        <input aria-label='Search chemicals' className={`${field} max-w-md min-w-52 flex-1`} placeholder='Search name, formula or CAS number' value={f.query} onChange={set('query')} />
+        <select aria-label='Category' className={`${fieldAuto} max-w-full`} value={f.category} onChange={set('category')}><option value=''>All categories</option>{Object.entries(CHEMICAL_CATEGORIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        <select aria-label='Form' className={`${fieldAuto} max-w-full`} value={f.form} onChange={set('form')}><option value=''>All forms</option>{Object.entries(FORMS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        <select aria-label='Hazard' className={`${fieldAuto} max-w-full`} value={f.hazard} onChange={set('hazard')}><option value=''>All hazards</option>{Object.entries(GHS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       </div>
       <p role='status' className='text-sm text-muted-foreground'>{list.length} of {ds.chemicals.length} substances</p>
-      <div className='grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]'>
-        <ul className='grid content-start gap-2 sm:grid-cols-2 2xl:grid-cols-3'>
+      <div className='grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_360px]'>
+        <ul className='grid grid-cols-[minmax(0,1fr)] content-start gap-2 sm:grid-cols-2 2xl:grid-cols-3 min-[1800px]:grid-cols-4'>
           {list.map((c) => {
             const on = tray.includes(c.id)
             return (

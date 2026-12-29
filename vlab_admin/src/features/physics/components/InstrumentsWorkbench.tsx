@@ -23,7 +23,7 @@ export function InstrumentsWorkbench({ instruments }: { instruments: PhysicsInst
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <div className="grid max-h-[640px] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:col-span-5">
+      <div className="order-last grid grid-cols-1 content-start gap-2 sm:grid-cols-2 lg:order-none lg:col-span-6 2xl:grid-cols-3">
         {instruments.map((item) => (
           <button
             key={item.id}
@@ -46,8 +46,8 @@ export function InstrumentsWorkbench({ instruments }: { instruments: PhysicsInst
         ))}
       </div>
 
-      <Card className="space-y-5 border-border bg-card p-6 lg:col-span-7">
-        <div className="flex items-start justify-between gap-4">
+      <Card className="space-y-5 border-border bg-card p-4 sm:p-6 lg:sticky lg:top-4 lg:col-span-6 lg:self-start">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
               <Gauge className="h-4 w-4" /> Virtual Instrument Workbench

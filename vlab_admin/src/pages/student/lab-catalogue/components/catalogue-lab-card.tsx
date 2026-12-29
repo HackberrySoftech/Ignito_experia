@@ -31,10 +31,11 @@ export function CatalogueLabCard({
   const credits = lab.credits || 0;
   const virtualRoute = getVirtualLabRoute(lab);
   const kind = String((lab as any)?.kind || '').toLowerCase();
-  const isBuiltInVirtual = kind === 'physics-virtual' || kind === 'chemistry-virtual' || kind === 'mathematics-virtual';
+  const isBuiltInVirtual = kind === 'physics-virtual' || kind === 'chemistry-virtual' || kind === 'mathematics-virtual' || kind === 'biology-virtual';
   const isPhysics = isBuiltInVirtual && virtualRoute === '/student/physics-lab';
   const isChemistry = isBuiltInVirtual && virtualRoute === '/student/chemistry';
   const isMathematics = isBuiltInVirtual && virtualRoute === '/student/math-lab';
+  const isBiology = isBuiltInVirtual && virtualRoute === '/student/biology-lab';
   // FREE lab set by the Owner (built-in virtual labs keep their own "Open ... Lab" button).
   const isFree = Boolean(lab.isFree) && !isBuiltInVirtual;
   const primaryAction = () => (isFree ? onStartFree?.(lab) : onPurchaseCredit?.(lab));
@@ -113,10 +114,10 @@ export function CatalogueLabCard({
               <span className="truncate">Start Lab</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </>
-          ) : isPhysics || isChemistry || isMathematics ? (
+          ) : isPhysics || isChemistry || isMathematics || isBiology ? (
             <>
               <MonitorPlay className="w-4 h-4 shrink-0" />
-              <span className="truncate">{isChemistry ? 'Open Chemistry Lab' : isMathematics ? 'Open Mathematics Lab' : 'Open Physics Lab'}</span>
+              <span className="truncate">{isChemistry ? 'Open Chemistry Lab' : isMathematics ? 'Open Mathematics Lab' : isBiology ? 'Open Biology Lab' : 'Open Physics Lab'}</span>
             </>
           ) : (
             <>
