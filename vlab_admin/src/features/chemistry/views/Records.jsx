@@ -18,7 +18,7 @@ export function Attempts({ mode, onContinue, onReport, onBrowse }) {
     <Page title={reports ? 'Experiment reports' : 'My experiments'} intro={reports ? 'Open a report to read it, print it or save it as PDF.' : 'Everything you have started, newest first.'}>
       {error ? <Failed onRetry={reload}>{error}</Failed> : !data ? <Loading /> : (() => {
         const list = reports ? data.filter((a) => a.status !== 'IN_PROGRESS') : data
-        if (!list.length) return <Empty>{reports ? 'You have not submitted an experiment yet.' : 'You have not started an experiment yet.'} <button type='button' className={link} onClick={onBrowse}>Browse the experiment library</button></Empty>
+        if (!list.length) return <Empty>{reports ? 'You have not submitted an experiment yet.' : 'You have not started an experiment yet.'} <button type='button' className={link} onClick={onBrowse}>Browse the experiments</button></Empty>
         return (
           <Table head={['Experiment', 'Status', 'Score', reports ? 'Submitted' : 'Last worked on', '']}>
             {list.map((a) => (
@@ -121,7 +121,7 @@ export function Readings({ readings }) {
 export function StudentReport({ id, onBack }) {
   const { data, error, reload } = useLoad(() => chemistryApi.report(id), id)
   return (
-    <div className='mx-auto w-full max-w-5xl space-y-4 p-4 sm:p-6'>
+    <div className='w-full space-y-4 p-4 sm:p-6'>
       <div className='chem-noprint flex justify-between'>
         <button type='button' onClick={onBack} className='flex items-center gap-1.5 text-sm font-medium hover:underline'><ArrowLeft className='h-4 w-4' />All reports</button>
         {data && <button type='button' onClick={() => window.print()} className='flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:opacity-90'><Printer className='h-4 w-4' />Print or save as PDF</button>}

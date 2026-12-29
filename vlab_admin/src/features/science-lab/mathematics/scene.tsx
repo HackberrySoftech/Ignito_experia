@@ -9,7 +9,8 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Grid, Html, Line } from '@react-three/drei'
+import { Grid, Line } from '@react-three/drei'
+import { SceneHtml as Html } from '@/components/lab-shell/SceneHtml'
 import * as THREE from 'three'
 import { useAnyFrame, useSim } from '../engine/core'
 import { cxs as cx } from '../engine/ui'

@@ -5,7 +5,8 @@
  */
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Html, Line } from '@react-three/drei'
+import { Line } from '@react-three/drei'
+import { SceneHtml as Html } from '@/components/lab-shell/SceneHtml'
 import * as THREE from 'three'
 import { fmt, useSim } from '../engine/core'
 

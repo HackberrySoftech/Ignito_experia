@@ -1,4 +1,4 @@
-/** Resolves browser-based 3D virtual lab routes (Physics, Chemistry & Mathematics) from DB lab rows or built-in entries. */
+/** Resolves browser-based 3D virtual lab routes (Physics, Chemistry, Mathematics & Biology) from DB lab rows or built-in entries. */
 export function getVirtualLabRoute(lab: any): string | null {
   if (!lab) return null
   const id = String(lab.id || lab.labId || lab.LabId || lab.labCode || lab.LabCode || lab._id || '').toLowerCase()
@@ -17,6 +17,20 @@ export function getVirtualLabRoute(lab: any): string | null {
     (['', 'ide', 'browser'].includes(runtime) && !hasTaskDef && !isScience && /\bmath(s|ematics?|ematical|ematica)?\b/.test(normalized))
   ) {
     return '/student/math-lab'
+  }
+
+  // Microbiology lab without a container: its own laboratory, separate from Human Biology.
+  if (['', 'ide', 'browser'].includes(runtime) && !hasTaskDef && /\bmicro[\s_-]*biology\b/.test(normalized)) {
+    return '/student/microbiology-lab'
+  }
+
+  // Biology lab without a container. Same rule as isBiologyVirtualRow in backend/biology/services/catalogue.js.
+  if (
+    kind === 'biology-virtual' ||
+    id === 'biology-virtual-lab' ||
+    (['', 'ide', 'browser'].includes(runtime) && !hasTaskDef && /\bbiology\b/.test(normalized))
+  ) {
+    return '/student/biology-lab'
   }
 
   if (

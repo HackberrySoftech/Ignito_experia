@@ -12,7 +12,7 @@ Interactive WebGL simulations for chemistry and physics. They run **entirely in 
 | Physics calculations (pure TS, no UI) | `vlab_admin/src/features/science-lab/physics/science/*.ts` |
 | Simulations (one lazily loaded chunk each) | `…/chemistry/sims/*.tsx`, `…/physics/sims/*.tsx` |
 | id → simulation loader | `vlab_admin/src/features/science-lab/registry.ts` |
-| Student route | `/student/science-lab?subject=chemistry\|physics&sim=<id>` |
+| Student route | `/student/chemistry?view=simulations[&category=<id>&sim=<id>]` for chemistry (inside the Chemistry Lab); `/student/science-lab?sim=<id>` for a physics simulation, and old chemistry links redirect |
 | Student API | `GET /science/simulations` (signed in): owner overrides |
 | Owner API (student backend) | `GET /science/admin/simulations`, `PUT /science/admin/simulations/:id` `{isActive?, description?}`, protected by `X-Internal-Service-Token` + `X-Owner-Id` |
 | Owner proxy | `ignito_Experia_Main_Dashboard/Backend`: `/admin/science/*` → student `/science/admin/*` |
@@ -53,7 +53,7 @@ Each simulation's stated simplifications appear in its `limitations` field and o
 - **40 laboratory simulations** in `vlab_admin/src/features/science-lab/physics/sims/lab/`. Definitions are in `backend/science/physicsLab.js`; the calculation modules are `physics/science/{heatlab,emlab,waveslab,modernlab,laser,mechlab,solidstate}.ts`, tested by `lab.test.ts`. Shared instruments (meters, scope, thermometer, compass, pattern screen, observation table with CSV export) are in `physics/instruments.tsx`.
 - **56 Physics Lab experiments** in `backend/physics/data/labExperiments.js`. They are seeded additively by `lib/physicsSchema.js` next to the 209 catalogue experiments, using the existing branches plus two new ones: `laser-optics` and `solid-state`. Each experiment's `MetadataJson` carries `simId` and `simMode`. The Physics Lab page (`features/physics/components/LabSimulationView.tsx`) opens that simulation with tabs: Overview, Theory, Procedure, 3D Simulator and Apparatus. These experiments use `SolverKey = "science-sim"`, and the server engine returns an empty state for them.
 - Some experiments share a component and differ only in mode: coil magnetometer (tangent/axis), hysteresis (loop/Barkhausen), LC oscillators (Colpitts/Hartley), Michelson (wavelength/plate), Newton's rings (wavelength/liquid), flywheel (inertia/torque) and Zener (characteristics/regulator). `registry.ts` uses `withMode()` for the Melde and sonometer experiments.
-- `/student/science-lab?subject=physics` now redirects to the Physics Lab. Chemistry stays there.
+- `/student/science-lab?subject=physics` now redirects to the Physics Lab. Chemistry redirects to the Chemistry Lab (`/student/chemistry?view=simulations`).
 - Not done yet, deferred by the "simulations first" decision: the owner 7-step experiment form, PDF resources, assessments and quizzes, and saving or restoring the state of lab simulations.
 
 ## Mathematics Virtual Lab (3D)
@@ -77,3 +77,9 @@ Each simulation's stated simplifications appear in its `limitations` field and o
 ```
 cd vlab_admin/src/features/science-lab/mathematics/science && node --test math.test.ts
 ```
+
+## Shared lab frame
+
+- Chemistry, Physics and Mathematics use the sidebar, dashboard and page parts in `vlab_admin/src/components/lab-shell/`. All lab pages use the full width.
+- In 3D scenes, import `SceneHtml` from that folder instead of drei's `Html`. With plain `Html` the first label of a scene can disappear.
+- The Physics page chooses the simulation from `metadata.simId`, so `getExperiment` in `backend/repositories/physicsRepository.js` must return `metadata`.

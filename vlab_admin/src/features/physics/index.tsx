@@ -1,292 +1,126 @@
-/** Main Advanced 3D Physics Virtual Laboratory (14 navigation items, full-screen Ignito Experia theme UI). */
-import React, { useEffect, useState } from 'react'
-import {
-  Atom, Bookmark, BookOpen, CircuitBoard, Cpu, Flame, Focus, Gauge, Home, Layers, Loader2, Magnet, Sun, Waves, Zap, Compass, History, ArrowLeft,
-} from 'lucide-react'
+/** The Physics laboratory: menu, dashboard and pages. The address names the page, the branch and the open experiment. */
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
+import { Atom, BookOpen, Bookmark, Box, Building2, Gauge, History, Home as HomeIcon, Loader2, TestTubes } from 'lucide-react'
 import { toast } from 'sonner'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { CARD, Columns, LabEmpty, LabHome, LabPage, NextStep, NextStepLoading, SECONDARY } from '@/components/lab-shell/LabParts'
+import { LabSidebar, type NavGroup } from '@/components/lab-shell/LabSidebar'
+import '@/components/lab-shell/lab-shell.css'
 import { physicsApi } from './api'
-import type {
-  PhysicsCategory,
-  PhysicsConstant,
-  PhysicsExperimentDetail,
-  PhysicsExperimentSummary,
-  PhysicsInstrument,
-  PhysicsNavKey,
-  PhysicsReference,
-  PhysicsSessionSummary,
-  PlacedApparatus,
-  SavedPhysicsSimulation,
-} from './types'
+import { InstrumentsWorkbench } from './components/InstrumentsWorkbench'
 import { MainPhysicsHall3D } from './components/LabEnvironment3D'
+import { LabSimulationView } from './components/LabSimulationView'
+import { ExperimentCatalogueView, LearningResourcesView, MySimulationsView, SavedExperimentsView } from './components/LabViews'
 import { FallbackPhysicsSVG, isWebGLAvailable, PhysicsErrorBoundary } from './components/PhysicsErrorBoundary'
 import { SimulationWorkspace } from './components/SimulationWorkspace'
-import { LabSimulationView } from './components/LabSimulationView'
-import { InstrumentsWorkbench } from './components/InstrumentsWorkbench'
-import { SimulationSessionBar } from '@/components/lab-session/SimulationSessionBar'
-import {
-  ExperimentCatalogueView,
-  LearningResourcesView,
-  MySimulationsView,
-  SavedExperimentsView,
-} from './components/LabViews'
+import type { PhysicsCategory, PhysicsConstant, PhysicsExperimentDetail, PhysicsExperimentSummary, PhysicsInstrument, PhysicsReference, PhysicsSessionSummary, PlacedApparatus, SavedPhysicsSimulation } from './types'
 
-const NAV_ITEMS: { key: PhysicsNavKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { key: 'home', label: 'Home', icon: Home },
-  { key: 'catalogue', label: 'Experiment Catalogue', icon: Layers },
-  { key: 'mechanics', label: 'Mechanics Lab', icon: Gauge },
-  { key: 'electricity', label: 'Electricity Lab', icon: Zap },
-  { key: 'magnetism', label: 'Magnetism Lab', icon: Magnet },
-  { key: 'optics', label: 'Optics Lab', icon: Sun },
-  { key: 'waves', label: 'Waves & Sound Lab', icon: Waves },
-  { key: 'thermodynamics', label: 'Thermodynamics Lab', icon: Flame },
-  { key: 'modern', label: 'Modern Physics Lab', icon: Atom },
-  { key: 'electronics', label: 'Electronics Lab', icon: Cpu },
-  { key: 'laser-optics', label: 'Laser Optics Lab', icon: Focus },
-  { key: 'solid-state', label: 'Solid State Physics Lab', icon: CircuitBoard },
-  { key: 'instruments', label: 'Measurement Instruments', icon: Compass },
-  { key: 'my-simulations', label: 'My Simulations', icon: History },
-  { key: 'saved', label: 'Saved Experiments', icon: Bookmark },
-  { key: 'resources', label: 'Learning Resources', icon: BookOpen },
+export type PhysicsSearch = { view?: string; category?: string; experiment?: string; q?: string }
+type Go = (s: PhysicsSearch) => void
+type Launch = { params?: Record<string, number>; layout?: PlacedApparatus[] }
+
+const NAV: NavGroup[] = [
+  { items: [{ view: 'home', name: 'Dashboard', icon: HomeIcon }] },
+  { name: 'Learn', icon: BookOpen, text: 'Look up the constants and the books behind every experiment.', items: [{ view: 'resources', name: 'Learning Resources', icon: BookOpen, note: 'Physical constants and references' }] },
+  { name: 'Explore', icon: Box, text: 'Walk around the hall and try the measuring instruments.', items: [{ view: 'hall', name: '3D Physics Hall', icon: Building2, note: 'Every branch at its own workstation' }, { view: 'instruments', name: 'Instruments', icon: Gauge, note: 'Range, precision and calibration' }] },
+  { name: 'Practise', icon: TestTubes, text: 'Set the values, run the experiment and read the measurements.', items: [{ view: 'experiments', name: 'Experiments', icon: TestTubes, note: 'All branches, from mechanics to solid state' }] },
+  { name: 'You', items: [{ view: 'my-simulations', name: 'My Experiments', icon: History }, { view: 'saved', name: 'Saved Experiments', icon: Bookmark }] },
 ]
+const VIEWS = NAV.flatMap((g) => g.items.map((n) => n.view))
 
-const BRANCH_KEYS = new Set<PhysicsNavKey>(['mechanics', 'electricity', 'magnetism', 'optics', 'waves', 'thermodynamics', 'modern', 'electronics', 'laser-optics', 'solid-state'])
+/** An atom with moving electrons. They rest when the student prefers less motion. */
+const Picture = () => (
+  <svg viewBox='0 0 320 200' className='h-full w-full' aria-hidden='true'>
+    <style>{'@media (prefers-reduced-motion: no-preference){.phys-e{animation:phys-orbit 5s linear infinite}}@keyframes phys-orbit{to{offset-distance:100%}}'}</style>
+    {[0, 60, 120].map((a, i) => <g key={a} transform={`rotate(${a} 160 100)`}><ellipse cx='160' cy='100' rx='88' ry='30' fill='none' stroke='#94a3b8' strokeWidth='1.5' /><circle r='6' fill='#1d4ed8' className='phys-e' style={{ offsetPath: "path('M72 100a88 30 0 1 0 176 0a88 30 0 1 0 -176 0')", offsetDistance: `${i * 33}%`, animationDelay: `${-i * 1.6}s` }} /></g>)}
+    <g><circle cx='154' cy='96' r='9' fill='#be2126' /><circle cx='167' cy='97' r='9' fill='#64748b' /><circle cx='160' cy='107' r='9' fill='#be2126' /></g>
+  </svg>
+)
 
-export default function PhysicsVirtualLab() {
-  const navigate = useNavigate()
-  const [activeNav, setActiveNav] = useState<PhysicsNavKey>('home')
-  const [loading, setLoading] = useState(true)
-  const [categories, setCategories] = useState<PhysicsCategory[]>([])
-  const [experiments, setExperiments] = useState<PhysicsExperimentSummary[]>([])
-  const [instruments, setInstruments] = useState<PhysicsInstrument[]>([])
-  const [constants, setConstants] = useState<PhysicsConstant[]>([])
-  const [references, setReferences] = useState<PhysicsReference[]>([])
-  const [sessions, setSessions] = useState<PhysicsSessionSummary[]>([])
-  const [saved, setSaved] = useState<SavedPhysicsSimulation[]>([])
-
-  const [activeExp, setActiveExp] = useState<PhysicsExperimentDetail | null>(null)
-  const [launchParams, setLaunchParams] = useState<Record<string, number> | undefined>()
-  const [launchLayout, setLaunchLayout] = useState<PlacedApparatus[] | undefined>()
-  const [opening, setOpening] = useState(false)
-
-  const loadAll = async () => {
-    setLoading(true)
-    try {
-      const [cats, exps, inst, cr] = await Promise.all([
-        physicsApi.getCategories(),
-        physicsApi.getExperiments(),
-        physicsApi.getInstruments(),
-        physicsApi.getConstantsAndRefs(),
-      ])
-      setCategories(cats)
-      setExperiments(exps)
-      setInstruments(inst)
-      setConstants(cr.constants)
-      setReferences(cr.references)
-    } catch {
-      toast.error('Could not load physics laboratory catalog from server.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const refreshUserLists = async () => {
-    const [sess, sv] = await Promise.all([
-      physicsApi.getRecentSessions().catch(() => []),
-      physicsApi.getSavedSimulations().catch(() => []),
-    ])
-    setSessions(sess)
-    setSaved(sv)
-  }
-
-  useEffect(() => {
-    loadAll()
-    refreshUserLists()
-  }, [])
-
-  const openExperiment = async (id: string, params?: Record<string, number>, layout?: PlacedApparatus[]) => {
-    setOpening(true)
-    try {
-      const detail = await physicsApi.getExperiment(id)
-      setLaunchParams(params)
-      setLaunchLayout(layout)
-      setActiveExp(detail)
-    } catch {
-      toast.error('Unable to open experiment workspace.')
-    } finally {
-      setOpening(false)
-    }
-  }
-
-  const handleDeleteSaved = async (id: number) => {
-    try {
-      await physicsApi.deleteSavedSimulation(id)
-      setSaved((prev) => prev.filter((x) => x.id !== id))
-      toast.success('Removed saved configuration')
-    } catch {
-      toast.error('Failed to delete saved simulation')
-    }
-  }
-
+function Home({ categories, experiments, sessions, open, go }: { categories: PhysicsCategory[]; experiments: PhysicsExperimentSummary[]; sessions: PhysicsSessionSummary[] | null; open: (id: string, launch?: Launch) => void; go: Go }) {
+  const last = sessions?.[0], first = [...experiments].sort((a, b) => a.number - b.number)[0], all = { name: 'All experiments', onClick: () => go({ view: 'experiments' }) }
   return (
-    <div className="flex h-screen overflow-hidden bg-background text-foreground">
-      {/* Dedicated Single Physics Lab Navigation Sidebar */}
-      <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-border bg-card lg:flex">
-        <div className="border-b border-border p-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm shadow-primary/20">
-              <Atom className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="text-sm font-extrabold tracking-tight text-foreground">Physics Lab 3D</div>
-              <div className="text-[10px] font-semibold text-primary">Simulation Platform</div>
-            </div>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-3 w-full justify-start border-border text-xs font-medium text-muted-foreground hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
-            onClick={() => navigate({ to: '/student/my-labs' })}
-          >
-            <ArrowLeft className="mr-1.5 h-3.5 w-3.5" /> Back to My Labs
-          </Button>
-        </div>
+    <LabHome title='Physics Lab' intro='Set up an experiment, change its values and measure what happens. Every result is calculated from physical laws in SI units.' picture={<Picture />} search={{ placeholder: 'Search experiments', onSearch: (q) => go({ view: 'experiments', q: q || undefined }) }}>
+      {!sessions ? <NextStepLoading /> : last ? <NextStep icon={Atom} label='Continue where you stopped' title={last.title} note={`Last opened ${new Date(last.updatedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}`} action='Continue' onAction={() => open(last.experimentId, { params: last.parameters })} other={all} />
+        : first && <NextStep icon={Atom} label='New here? Start with this experiment' title={first.title} note={first.summary} action='Start your first experiment' onAction={() => open(first.id)} other={all} />}
+      <Columns groups={NAV} onGo={(view) => go({ view })} />
+      <section>
+        <div className='mb-2.5 flex items-baseline justify-between gap-3'><h2 className='text-sm font-semibold text-slate-900'>Experiments by branch</h2><span className='text-xs text-slate-600'>{experiments.length} experiments</span></div>
+        <ul className='grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'>{categories.map((c) => (
+          <li key={c.id}><button type='button' onClick={() => go({ view: 'experiments', category: c.id })} className={`${CARD} h-full w-full p-3.5 text-left hover:border-primary/60`}><span className='flex items-baseline justify-between gap-2'><span className='text-sm font-medium text-slate-900'>{c.name}</span><span className='text-xs text-slate-600 tabular-nums'>{c.experimentCount}</span></span><span className='mt-1 line-clamp-2 block text-xs text-slate-600'>{c.description}</span></button></li>
+        ))}</ul>
+      </section>
+    </LabHome>
+  )
+}
 
-        <nav className="flex-1 space-y-0.5 overflow-y-auto p-2.5">
-          {NAV_ITEMS.map(({ key, label, icon: Icon }) => {
-            const active = !activeExp && activeNav === key
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => { setActiveExp(null); setActiveNav(key) }}
-                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-primary text-primary-foreground shadow-xs shadow-primary/20'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="truncate">{label}</span>
-              </button>
-            )
-          })}
-        </nav>
+const Busy = ({ children }: { children: string }) => <p role='status' className='flex h-64 items-center justify-center gap-2 text-sm text-slate-600'><Loader2 className='h-5 w-5 animate-spin text-primary' />{children}</p>
 
-        <div className="border-t border-border p-3 text-[10px] font-medium text-muted-foreground">
-          {experiments.length} simulations · {categories.length} 3D branches · SI engine
-        </div>
-      </aside>
+export default function PhysicsVirtualLab({ search }: { search: PhysicsSearch }) {
+  const navigate = useNavigate()
+  const go: Go = useCallback((s) => void navigate({ to: '/student/physics-lab', search: s }), [navigate])
+  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const [categories, setCategories] = useState<PhysicsCategory[]>([]), [experiments, setExperiments] = useState<PhysicsExperimentSummary[]>([]), [instruments, setInstruments] = useState<PhysicsInstrument[]>([])
+  const [constants, setConstants] = useState<PhysicsConstant[]>([]), [references, setReferences] = useState<PhysicsReference[]>([])
+  const [sessions, setSessions] = useState<PhysicsSessionSummary[] | null>(null), [saved, setSaved] = useState<SavedPhysicsSimulation[]>([])
+  const [detail, setDetail] = useState<PhysicsExperimentDetail | null>(null), [missing, setMissing] = useState(false), launch = useRef<Launch>({})
 
-      {/* Main Content */}
-      <main className="flex h-full flex-1 flex-col min-w-0 overflow-hidden bg-muted/30">
-        <SimulationSessionBar labLabel="Physics Virtual Lab" />
-        {/* Header & compact mobile navigation */}
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8 px-2 text-xs text-muted-foreground lg:hidden"
-              onClick={() => navigate({ to: '/student/my-labs' })}
-            >
-              <ArrowLeft className="mr-1 h-3.5 w-3.5" /> My Labs
-            </Button>
-            <h1 className="text-base font-extrabold text-foreground sm:text-lg">
-              {activeExp ? activeExp.title : NAV_ITEMS.find((n) => n.key === activeNav)?.label}
-            </h1>
-            <Badge variant="outline" className="border-primary/25 bg-primary/10 text-[10px] font-semibold text-primary">
-              Interactive 3D Simulations
-            </Badge>
-          </div>
-          <select
-            value={activeNav}
-            onChange={(e) => { setActiveExp(null); setActiveNav(e.target.value as PhysicsNavKey) }}
-            className="h-8 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 lg:hidden"
-          >
-            {NAV_ITEMS.map((n) => <option key={n.key} value={n.key}>{n.label}</option>)}
-          </select>
-        </header>
+  const loadAll = useCallback(async () => {
+    setState('loading')
+    try {
+      const [cats, exps, inst, cr] = await Promise.all([physicsApi.getCategories(), physicsApi.getExperiments(), physicsApi.getInstruments(), physicsApi.getConstantsAndRefs()])
+      setCategories(cats); setExperiments(exps); setInstruments(inst); setConstants(cr.constants); setReferences(cr.references)
+      setState('ready')
+    } catch { setState('failed') }
+  }, [])
+  const refreshMine = useCallback(async () => {
+    const [sess, sv] = await Promise.all([physicsApi.getRecentSessions().catch(() => []), physicsApi.getSavedSimulations().catch(() => [])])
+    setSessions(sess); setSaved(sv)
+  }, [])
+  useEffect(() => { void loadAll() }, [loadAll])
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-          {loading || opening ? (
-            <div className="flex h-64 flex-col items-center justify-center gap-2 text-muted-foreground">
-              <Loader2 className="h-7 w-7 animate-spin text-primary" />
-              <span className="text-xs font-medium">{opening ? 'Opening 3D simulation workspace...' : 'Loading Physics Virtual Laboratory...'}</span>
-            </div>
-          ) : activeExp?.metadata?.simId ? (
-            <LabSimulationView experiment={activeExp} onBack={() => setActiveExp(null)} />
-          ) : activeExp ? (
-            <SimulationWorkspace
-              experiment={activeExp}
-              initialParams={launchParams}
-              initialLayout={launchLayout}
-              onBack={() => setActiveExp(null)}
-              onSaved={refreshUserLists}
-            />
-          ) : activeNav === 'home' ? (
-            <div className="space-y-6">
-              <div className="flex flex-col justify-between gap-3 rounded-2xl border border-border bg-card p-5 shadow-2xs sm:flex-row sm:items-center">
-                <div>
-                  <h2 className="text-xl font-extrabold text-foreground">Advanced 3D Physics Virtual Laboratory</h2>
-                  <p className="mt-1 max-w-2xl text-xs text-muted-foreground sm:text-sm">
-                    Explore {experiments.length} university-level physics simulations across {categories.length} laboratory branches with real-time SI engines, virtual measurement instruments, and live data graphs.
-                  </p>
-                </div>
-                <Button onClick={() => setActiveNav('catalogue')} className="shrink-0 bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90">
-                  Browse All {experiments.length} Experiments
-                </Button>
-              </div>
+  const id = search.experiment
+  // The lists of the student's own work are read again whenever an experiment is closed.
+  useEffect(() => { if (!id) void refreshMine() }, [id, refreshMine])
+  useEffect(() => {
+    let live = true
+    setDetail(null); setMissing(false)
+    if (id) physicsApi.getExperiment(id).then((d) => { if (live) { if (d) setDetail(d); else setMissing(true) } }, () => { if (live) setMissing(true) })
+    return () => { live = false }
+  }, [id])
 
-              {isWebGLAvailable() ? (
-                <PhysicsErrorBoundary fallback={<FallbackPhysicsSVG title="Main Physics Hall" visual={{ type: 'pendulum', angleRad: 0.35 }} readings={{ branches: categories.length, simulations: experiments.length }} />}>
-                  <MainPhysicsHall3D categories={categories} onSelectBranch={(id) => setActiveNav(id as PhysicsNavKey)} />
-                </PhysicsErrorBoundary>
-              ) : (
-                <FallbackPhysicsSVG title="Main Physics Hall" visual={{ type: 'pendulum', angleRad: 0.35 }} readings={{ branches: categories.length, simulations: experiments.length }} />
-              )}
+  const open = (experiment: string, l: Launch = {}) => { launch.current = l; go({ experiment }) }
+  const branch = id ? detail?.categoryId : search.category, current = categories.find((c) => c.id === branch)
+  const view = id || search.category ? 'experiments' : VIEWS.includes(search.view ?? '') ? search.view! : 'home'
+  const close = () => { launch.current = {}; go({ view: 'experiments', category: detail?.categoryId }) }
+  const remove = async (savedId: number) => {
+    try { await physicsApi.deleteSavedSimulation(savedId); setSaved((prev) => prev.filter((x) => x.id !== savedId)); toast.success('Saved experiment deleted') } catch { toast.error('The saved experiment could not be deleted.') }
+  }
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {categories.map((cat) => (
-                  <Card
-                    key={cat.id}
-                    onClick={() => setActiveNav(cat.id as PhysicsNavKey)}
-                    className="cursor-pointer border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: cat.accentColor }} />
-                      <Badge variant="outline" className="border-border bg-secondary/60 text-[10px] font-semibold text-foreground">{cat.experimentCount} sims</Badge>
-                    </div>
-                    <h3 className="mt-2.5 text-sm font-bold text-foreground">{cat.name}</h3>
-                    <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">{cat.description}</p>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          ) : activeNav === 'catalogue' ? (
-            <ExperimentCatalogueView categories={categories} experiments={experiments} onOpenExperiment={(id) => openExperiment(id)} />
-          ) : BRANCH_KEYS.has(activeNav) ? (
-            <ExperimentCatalogueView
-              key={activeNav}
-              categories={categories}
-              experiments={experiments}
-              initialCategory={activeNav}
-              onOpenExperiment={(id) => openExperiment(id)}
-            />
-          ) : activeNav === 'instruments' ? (
-            <InstrumentsWorkbench instruments={instruments} />
-          ) : activeNav === 'my-simulations' ? (
-            <MySimulationsView sessions={sessions} onOpen={(expId, p) => openExperiment(expId, p)} />
-          ) : activeNav === 'saved' ? (
-            <SavedExperimentsView saved={saved} onOpen={(s) => openExperiment(s.experimentId, s.parameters, s.apparatusLayout)} onDelete={handleDeleteSaved} />
-          ) : (
-            <LearningResourcesView constants={constants} references={references} />
-          )}
-        </div>
-      </main>
+  const page = () => {
+    if (id) {
+      if (missing) return <div className='p-6'><LabEmpty>This experiment could not be opened. <button type='button' className='font-semibold text-primary underline' onClick={close}>Back to the experiments</button></LabEmpty></div>
+      if (!detail) return <Busy>Opening the experiment…</Busy>
+      return <div className='h-full p-3 sm:p-4'>{detail.metadata?.simId ? <LabSimulationView key={detail.id} experiment={detail} onBack={close} /> : <SimulationWorkspace key={detail.id} experiment={detail} initialParams={launch.current.params} initialLayout={launch.current.layout} onBack={close} onSaved={refreshMine} />}</div>
+    }
+    if (state === 'loading') return <Busy>Loading the laboratory…</Busy>
+    if (state === 'failed') return <div className='p-6'><LabEmpty><p>The physics experiments could not be loaded.</p><button type='button' className={`${SECONDARY} mt-3`} onClick={() => void loadAll()}>Try again</button></LabEmpty></div>
+    if (view === 'home') return <Home categories={categories} experiments={experiments} sessions={sessions} open={open} go={go} />
+    if (view === 'experiments') return <LabPage title={current?.name ?? 'Experiments'} intro={current?.description ?? `${experiments.length} experiments in ${categories.length} branches of physics.`}><ExperimentCatalogueView key={`${search.category}/${search.q}`} categories={categories} experiments={experiments} category={current?.id} query={search.q} onCategory={(category) => go({ view: 'experiments', category })} onOpen={(e) => open(e)} /></LabPage>
+    if (view === 'hall') {
+      const flat = <FallbackPhysicsSVG title='Physics Hall' visual={{ type: 'pendulum', angleRad: 0.35 }} readings={{ branches: categories.length, simulations: experiments.length }} />
+      return <LabPage title='3D Physics Hall' intro='Each workstation belongs to one branch of physics. Select one to see its experiments.'>{isWebGLAvailable() ? <PhysicsErrorBoundary fallback={flat}><MainPhysicsHall3D categories={categories} onSelectBranch={(category) => go({ view: 'experiments', category })} /></PhysicsErrorBoundary> : flat}</LabPage>
+    }
+    if (view === 'instruments') return <LabPage title='Instruments' intro='Choose an instrument, set a value and see how precisely it can be read.'><InstrumentsWorkbench instruments={instruments} /></LabPage>
+    if (view === 'my-simulations') return <LabPage title='My experiments' intro='Experiments you have opened, newest first.'><MySimulationsView sessions={sessions ?? []} onOpen={(e, params) => open(e, { params })} /></LabPage>
+    if (view === 'saved') return <LabPage title='Saved experiments' intro='Settings and apparatus you saved with a name.'><SavedExperimentsView saved={saved} onOpen={(s) => open(s.experimentId, { params: s.parameters, layout: s.apparatusLayout })} onDelete={remove} /></LabPage>
+    return <LabPage title='Learning resources' intro='The constants used in the calculations, and where the physics comes from.'><LearningResourcesView constants={constants} references={references} /></LabPage>
+  }
+  return (
+    <div className='lab-theme relative flex h-full min-h-0'>
+      <LabSidebar name='Physics' storageKey='physics-lab-menu' groups={NAV} view={view} narrow={Boolean(id)} onGo={(v) => go(v === 'home' ? {} : { view: v })} exitName='My Labs' onExit={() => void navigate({ to: '/student/my-labs' })}
+        sub={{ view: 'experiments', all: 'All experiments', total: experiments.length, items: categories.map((c) => ({ id: c.id, name: c.name, count: c.experimentCount })), current: branch, onPick: (category) => go({ view: 'experiments', category }) }} />
+      <main className='min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-50'>{page()}</main>
     </div>
   )
 }

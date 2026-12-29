@@ -1,5 +1,6 @@
 import { createHandler } from "./lib/apigw.js";
 import { CHEMISTRY_ROUTES } from "./handlers/chemistry.js";
+import { BIOLOGY_ROUTES } from "./handlers/biology.js";
 import { PHYSICS_ROUTES } from "./handlers/physics.js";
 import { SCIENCE_ROUTES } from "./handlers/science.js";
 import { healthHandler, databaseHealthHandler } from "./handlers/health.js";
@@ -350,6 +351,9 @@ export const ROUTES = [
 
   // 3D Science Lab (Chemistry + Physics WebGL simulations): owner availability/description overrides only
   ...SCIENCE_ROUTES,
+
+  // Biology Virtual Laboratory (browser simulation; no containers): saved sessions only
+  ...BIOLOGY_ROUTES,
 ];
 
 export const lambdaHandlers = Object.fromEntries(

@@ -39,9 +39,9 @@ export const Panel = ({ title, children, action, className }) => (
     {children}
   </section>
 )
-export const Page = ({ title, intro, children, action, wide }) => (
-  <div className={cn('mx-auto w-full space-y-5 p-4 sm:p-6', wide ? 'max-w-[1800px]' : 'max-w-7xl')}>
-    <header className='flex flex-wrap items-end justify-between gap-3'><div><h1 className='text-2xl font-bold'>{title}</h1>{intro && <p className='mt-1 max-w-3xl text-sm text-muted-foreground'>{intro}</p>}</div>{action}</header>
+export const Page = ({ title, intro, children, action }) => (
+  <div className={'w-full space-y-5 p-4 sm:p-6'}>
+    <header className='flex flex-wrap items-end justify-between gap-3'><div><h1 className='text-2xl font-bold'>{title}</h1>{intro && <p className='mt-1 max-w-4xl text-sm text-muted-foreground'>{intro}</p>}</div>{action}</header>
     {children}
   </div>
 )
@@ -58,7 +58,7 @@ const ACCURACY = {
 }
 export const Accuracy = ({ level }) => {
   const [label, help] = ACCURACY[level] || ACCURACY.approximate
-  return <span title={help} className='inline-block rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-900'>{label}</span>
+  return <span title={help} className='inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700'>{label}</span>
 }
 
 const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '-': '⁻' }

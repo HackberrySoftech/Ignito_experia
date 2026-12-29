@@ -66,11 +66,11 @@ function Bond({ from, to, order, selected, onSelect }) {
 }
 
 /** Ball-and-stick model. selected: { kind: 'atom' | 'bond', index } */
-export function MoleculeModel({ model, selected, onSelect }) {
+export function MoleculeModel({ model, selected, onSelect, background }) {
   const extent = Math.max(...model.atoms.map((a) => Math.hypot(a[1], a[2], a[3])))
   const centre = useMemo(() => [1, 2, 3].map((k) => -model.atoms.reduce((s, a) => s + a[k], 0) / model.atoms.length), [model])
   return (
-    <Stage key={model.id} camera={[0, 0.6, extent * 2.6 + 3]} target={[0, 0, 0]} min={2} max={30} label={`Ball-and-stick model of ${model.name}`} onPointerMissed={() => onSelect(null)}>
+    <Stage key={model.id} background={background} camera={[0, 0.6, extent * 2.6 + 3]} target={[0, 0, 0]} min={2} max={30} label={`Ball-and-stick model of ${model.name}`} onPointerMissed={() => onSelect(null)}>
       <group position={centre}>
         {model.atoms.map(([el, x, y, z], i) => {
           const s = ATOM_STYLE[el], on = selected?.kind === 'atom' && selected.index === i

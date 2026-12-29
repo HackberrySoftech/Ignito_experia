@@ -25,14 +25,14 @@ function FitWidth({ half, controls }) {
 }
 
 /** Shared 3D stage: local lighting only (nothing is fetched), zoom limits and a readable fallback. */
-export function Stage({ children, camera = [0, 4.8, 11.6], target = [0, 1.25, -0.3], fov = 38, min = 1.6, max = 20, controls, label, half, pan = true, ...rest }) {
+export function Stage({ children, camera = [0, 4.8, 11.6], target = [0, 1.25, -0.3], fov = 38, min = 1.6, max = 20, controls, label, half, pan = true, background = '#e2e8f0', ...rest }) {
   const [lost, setLost] = useState(false)
   if (!hasWebGL() || lost) return <NoWebGL />
   return (
     <Boundary>
       <Canvas flat className='chem-canvas' role='img' aria-label={label} dpr={[1, 1.75]} shadows='percentage' camera={{ position: camera, fov, near: 0.1, far: 80 }}
         onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost(true) })} {...rest}>
-        <color attach='background' args={['#e2e8f0']} />
+        <color attach='background' args={[background]} />
         <hemisphereLight args={['#ffffff', '#94a3b8', 0.72]} />
         <directionalLight position={[5, 10, 6]} intensity={1.35} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-bias={-0.0004} />
         <directionalLight position={[-6, 5, -4]} intensity={0.45} color='#dbeafe' />

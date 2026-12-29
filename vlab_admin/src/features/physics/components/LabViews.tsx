@@ -1,175 +1,58 @@
-import React, { useMemo, useState } from 'react'
-import { Bookmark, BookOpen, ExternalLink, Play, Search, Trash2, Clock } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+/** The lists of the Physics laboratory: experiments, the student's own work, constants and references. */
+import { useState } from 'react'
+import { BookOpen, ExternalLink, Trash2 } from 'lucide-react'
+import { CARD, CARD_FOOT, CARDS, FIELD, LabEmpty, PRIMARY_SM, SECONDARY_SM } from '@/components/lab-shell/LabParts'
 import { Card } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import type {
-  PhysicsCategory,
-  PhysicsConstant,
-  PhysicsExperimentSummary,
-  PhysicsReference,
-  PhysicsSessionSummary,
-  SavedPhysicsSimulation,
-} from '../types'
+import type { PhysicsCategory, PhysicsConstant, PhysicsExperimentSummary, PhysicsReference, PhysicsSessionSummary, SavedPhysicsSimulation } from '../types'
 
-export function ExperimentCatalogueView({
-  categories,
-  experiments,
-  initialCategory = 'all',
-  onOpenExperiment,
-}: {
-  categories: PhysicsCategory[]
-  experiments: PhysicsExperimentSummary[]
-  initialCategory?: string
-  onOpenExperiment: (id: string) => void
-}) {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState(initialCategory)
-  const [difficulty, setDifficulty] = useState('all')
+const when = (d: string) => new Date(d).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    return experiments.filter((e) => {
-      if (category !== 'all' && e.categoryId !== category) return false
-      if (difficulty !== 'all' && e.difficulty !== difficulty) return false
-      if (q && !`${e.title} ${e.summary} ${e.categoryName}`.toLowerCase().includes(q)) return false
-      return true
-    })
-  }, [experiments, search, category, difficulty])
-
+export function ExperimentCatalogueView({ categories, experiments, category, query = '', onCategory, onOpen }: { categories: PhysicsCategory[]; experiments: PhysicsExperimentSummary[]; category?: string; query?: string; onCategory: (id?: string) => void; onOpen: (id: string) => void }) {
+  const [search, setSearch] = useState(query), [level, setLevel] = useState(''), q = search.trim().toLowerCase()
+  const shown = experiments.filter((e) => (!category || e.categoryId === category) && (!level || e.difficulty === level) && `${e.title} ${e.summary} ${e.categoryName}`.toLowerCase().includes(q))
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-border bg-card p-3 shadow-2xs">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search 209 physics simulations..."
-            className="h-9 pl-9 text-xs bg-background border-border focus-visible:ring-primary/40"
-          />
-        </div>
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className="h-9 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-        >
-          <option value="all">All Branches ({experiments.length})</option>
-          {categories.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.experimentCount})</option>)}
-        </select>
-        <select
-          value={difficulty}
-          onChange={(e) => setDifficulty(e.target.value)}
-          className="h-9 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-        >
-          <option value="all">All Levels</option>
-          <option value="Foundation">Foundation</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Advanced">Advanced</option>
-        </select>
+    <>
+      <div className='flex flex-wrap gap-2'>
+        <input aria-label='Search experiments' placeholder='Search experiments' value={search} onChange={(e) => setSearch(e.target.value)} className={`${FIELD} max-w-md min-w-52 flex-1`} />
+        <select aria-label='Branch' value={category ?? ''} onChange={(e) => onCategory(e.target.value || undefined)} className={`${FIELD} max-w-full`}><option value=''>All branches</option>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+        <select aria-label='Level' value={level} onChange={(e) => setLevel(e.target.value)} className={FIELD}><option value=''>All levels</option>{['Foundation', 'Intermediate', 'Advanced'].map((l) => <option key={l}>{l}</option>)}</select>
       </div>
-
-      <div className="text-xs font-medium text-muted-foreground">Showing {filtered.length} interactive 3D simulation(s)</div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((exp) => (
-          <Card
-            key={exp.id}
-            className="group flex flex-col justify-between border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-primary">
-                  <span className="h-1.5 w-1.5 rounded-full shrink-0" style={{ backgroundColor: exp.accentColor || '#be2126' }} />
-                  {exp.categoryName} · #{exp.number}
-                </span>
-                <Badge variant="outline" className="border-border bg-secondary/60 text-[10px] font-semibold text-foreground">{exp.difficulty}</Badge>
-              </div>
-              <h3 className="mt-1.5 text-sm font-bold text-foreground group-hover:text-primary transition-colors">{exp.title}</h3>
-              <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{exp.summary}</p>
-            </div>
-            <div className="mt-4 flex items-center justify-between gap-2">
-              <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{exp.modelType.replace(/_/g, ' ')}</span>
-              <Button size="sm" onClick={() => onOpenExperiment(exp.id)} className="h-8 bg-primary text-xs font-semibold text-primary-foreground shadow-xs shadow-primary/20 hover:bg-primary/90">
-                <Play className="mr-1 h-3 w-3" /> Launch 3D
-              </Button>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
+      <p role='status' className='text-sm text-slate-600'>{shown.length ? `${shown.length} experiments` : 'No experiment matches this search.'}</p>
+      <ul className={CARDS}>{shown.map((e) => (
+        <li key={e.id} className={`${CARD} flex flex-col gap-2 p-4`}>
+          <h2 className='font-semibold text-slate-900'>{e.number}. {e.title}</h2>
+          <p className='line-clamp-3 flex-1 text-sm text-slate-600'>{e.summary}</p>
+          <div className={CARD_FOOT}><p className='min-w-0 flex-1 text-xs text-slate-600'>{[!category && e.categoryName, e.difficulty, e.durationMinutes && `${e.durationMinutes}\u00a0min`].filter(Boolean).join(' · ')}</p>
+          <button type='button' aria-label={`Start ${e.title}`} onClick={() => onOpen(e.id)} className={PRIMARY_SM}>Start experiment</button></div>
+        </li>
+      ))}</ul>
+    </>
   )
 }
 
 export function MySimulationsView({ sessions, onOpen }: { sessions: PhysicsSessionSummary[]; onOpen: (expId: string, params: Record<string, number>) => void }) {
-  if (!sessions.length) {
-    return (
-      <Card className="border-border bg-card p-10 text-center text-sm text-muted-foreground">
-        No simulation sessions yet. Launch any experiment to start exploring interactive 3D physics.
-      </Card>
-    )
-  }
+  if (!sessions.length) return <LabEmpty>You have not opened an experiment yet. Start one from Experiments and it will be listed here.</LabEmpty>
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-      {sessions.map((s) => (
-        <Card key={s.id} className="flex flex-col justify-between border-border bg-card p-4 transition hover:border-primary/40 hover:shadow-md">
-          <div>
-            <div className="flex items-center justify-between">
-              <Badge variant="outline" className="border-primary/25 bg-primary/10 text-[10px] uppercase text-primary">{s.categoryId}</Badge>
-              <span className="flex items-center gap-1 text-[10px] text-muted-foreground"><Clock className="h-3 w-3" /> t={s.simulationTime.toFixed(1)}s</span>
-            </div>
-            <h3 className="mt-2 text-sm font-bold text-foreground">{s.title}</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Status: {s.status} · Speed: {s.speed}×</p>
-          </div>
-          <Button size="sm" className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => onOpen(s.experimentId, s.parameters)}>
-            <Play className="mr-1.5 h-3.5 w-3.5" /> Resume Simulation
-          </Button>
-        </Card>
-      ))}
-    </div>
+    <ul className={CARDS}>{sessions.map((s) => (
+      <li key={s.id} className={`${CARD} flex flex-col gap-2 p-4`}>
+        <h2 className='font-semibold text-slate-900'>{s.title}</h2>
+        <div className={`${CARD_FOOT} mt-auto`}><p className='min-w-0 flex-1 text-xs text-slate-600'>Last opened {when(s.updatedAt)}</p>
+        <button type='button' aria-label={`Continue ${s.title}`} onClick={() => onOpen(s.experimentId, s.parameters)} className={PRIMARY_SM}>Continue</button></div>
+      </li>
+    ))}</ul>
   )
 }
 
-export function SavedExperimentsView({
-  saved,
-  onOpen,
-  onDelete,
-}: {
-  saved: SavedPhysicsSimulation[]
-  onOpen: (s: SavedPhysicsSimulation) => void
-  onDelete: (id: number) => void
-}) {
-  if (!saved.length) {
-    return (
-      <Card className="border-border bg-card p-10 text-center text-sm text-muted-foreground">
-        You have not saved any simulation configurations yet. Use <strong className="text-foreground">Save Experiment</strong> inside any simulation workspace.
-      </Card>
-    )
-  }
+export function SavedExperimentsView({ saved, onOpen, onDelete }: { saved: SavedPhysicsSimulation[]; onOpen: (s: SavedPhysicsSimulation) => void; onDelete: (id: number) => void }) {
+  if (!saved.length) return <LabEmpty>Nothing is saved yet. Use Save Experiment inside an experiment to keep its settings.</LabEmpty>
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-      {saved.map((item) => (
-        <Card key={item.id} className="flex flex-col justify-between border-border bg-card p-4 transition hover:border-primary/40 hover:shadow-md">
-          <div>
-            <div className="flex items-center justify-between">
-              <Badge variant="outline" className="border-primary/25 bg-primary/10 text-[10px] text-primary">{item.categoryId}</Badge>
-              <Bookmark className="h-3.5 w-3.5 text-primary" />
-            </div>
-            <h3 className="mt-2 text-sm font-bold text-foreground">{item.name}</h3>
-            <p className="text-xs text-muted-foreground">{item.title}</p>
-          </div>
-          <div className="mt-4 flex items-center gap-2">
-            <Button size="sm" className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => onOpen(item)}>
-              <Play className="mr-1 h-3.5 w-3.5" /> Reopen
-            </Button>
-            <Button size="sm" variant="outline" onClick={() => onDelete(item.id)}>
-              <Trash2 className="h-3.5 w-3.5 text-destructive" />
-            </Button>
-          </div>
-        </Card>
-      ))}
-    </div>
+    <ul className={CARDS}>{saved.map((item) => (
+      <li key={item.id} className={`${CARD} flex flex-col gap-2 p-4`}>
+        <h2 className='font-semibold text-slate-900'>{item.name}</h2>
+        <p className='flex-1 text-xs text-slate-600'>{item.title}</p>
+        <div className='mt-1 flex items-center justify-end gap-2'><button type='button' aria-label={`Open ${item.name}`} onClick={() => onOpen(item)} className={PRIMARY_SM}>Open</button><button type='button' aria-label={`Delete ${item.name}`} onClick={() => { if (window.confirm(`Delete "${item.name}"?`)) onDelete(item.id) }} className={SECONDARY_SM}><Trash2 className='h-4 w-4' /></button></div>
+      </li>
+    ))}</ul>
   )
 }
 
@@ -180,7 +63,7 @@ export function LearningResourcesView({ constants, references }: { constants: Ph
         <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-foreground">
           <BookOpen className="h-4 w-4 text-primary" /> Fundamental Physical Constants (CODATA 2022)
         </h3>
-        <div className="max-h-[520px] overflow-auto">
+        <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 bg-secondary text-muted-foreground">
               <tr><th className="p-2">Symbol</th><th className="p-2">Constant</th><th className="p-2">Value</th><th className="p-2">Unit</th></tr>

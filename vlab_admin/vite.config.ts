@@ -21,6 +21,8 @@ export default defineConfig({
       '@chemistry': path.resolve(__dirname, '../backend/chemistry'),
       // Science-lab simulation definitions (pure data), shared with the student and owner APIs.
       '@science': path.resolve(__dirname, '../backend/science'),
+      // Biology engines and activity data (pure functions), shared with the API.
+      '@biology': path.resolve(__dirname, '../backend/biology'),
     },
   },
   build: {
@@ -32,6 +34,6 @@ export default defineConfig({
     strictPort: false,
     allowedHosts: true,
     // Nothing else of the backend is served to the browser.
-    fs: { allow: [__dirname, path.resolve(__dirname, '../backend/chemistry'), path.resolve(__dirname, '../backend/science')] },
+    fs: { allow: [__dirname, path.resolve(__dirname, '../backend/chemistry'), path.resolve(__dirname, '../backend/science'), path.resolve(__dirname, '../backend/biology/engines'), path.resolve(__dirname, '../backend/biology/data')] },
   },
 })

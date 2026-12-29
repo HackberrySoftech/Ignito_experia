@@ -242,7 +242,7 @@ export default function LabCatalogue() {
 
   const handlePurchaseCredit = (lab?: any) => {
     const kind = String(lab?.kind || '').toLowerCase();
-    const isBuiltInVirtual = kind === 'physics-virtual' || kind === 'chemistry-virtual' || kind === 'mathematics-virtual';
+    const isBuiltInVirtual = kind === 'physics-virtual' || kind === 'chemistry-virtual' || kind === 'mathematics-virtual' || kind === 'biology-virtual';
     if (isBuiltInVirtual) {
       const virtualRoute = getVirtualLabRoute(lab);
       if (virtualRoute) {

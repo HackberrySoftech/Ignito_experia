@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated.index'
 import { Route as AuthenticatedUsersRouteImport } from './routes/_authenticated.users'
@@ -18,6 +19,7 @@ import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authent
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated.settings'
 import { Route as AuthenticatedScienceLabRouteImport } from './routes/_authenticated.science-lab'
 import { Route as AuthenticatedRevenueRouteImport } from './routes/_authenticated.revenue'
+import { Route as AuthenticatedResetRequestsRouteImport } from './routes/_authenticated.reset-requests'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated.reports'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated.profile'
 import { Route as AuthenticatedPhysicsRouteImport } from './routes/_authenticated.physics'
@@ -29,6 +31,11 @@ import { Route as AuthenticatedChemistryRouteImport } from './routes/_authentica
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
@@ -72,6 +79,12 @@ const AuthenticatedRevenueRoute = AuthenticatedRevenueRouteImport.update({
   path: '/revenue',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedResetRequestsRoute =
+  AuthenticatedResetRequestsRouteImport.update({
+    id: '/reset-requests',
+    path: '/reset-requests',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
@@ -111,6 +124,7 @@ const AuthenticatedChemistryRoute = AuthenticatedChemistryRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/sign-in': typeof SignInRoute
   '/chemistry': typeof AuthenticatedChemistryRoute
   '/credits': typeof AuthenticatedCreditsRoute
@@ -119,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/physics': typeof AuthenticatedPhysicsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/reset-requests': typeof AuthenticatedResetRequestsRoute
   '/revenue': typeof AuthenticatedRevenueRoute
   '/science-lab': typeof AuthenticatedScienceLabRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -127,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/users': typeof AuthenticatedUsersRoute
 }
 export interface FileRoutesByTo {
+  '/forgot-password': typeof ForgotPasswordRoute
   '/sign-in': typeof SignInRoute
   '/chemistry': typeof AuthenticatedChemistryRoute
   '/credits': typeof AuthenticatedCreditsRoute
@@ -135,6 +151,7 @@ export interface FileRoutesByTo {
   '/physics': typeof AuthenticatedPhysicsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/reset-requests': typeof AuthenticatedResetRequestsRoute
   '/revenue': typeof AuthenticatedRevenueRoute
   '/science-lab': typeof AuthenticatedScienceLabRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -146,6 +163,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/sign-in': typeof SignInRoute
   '/_authenticated/chemistry': typeof AuthenticatedChemistryRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
@@ -154,6 +172,7 @@ export interface FileRoutesById {
   '/_authenticated/physics': typeof AuthenticatedPhysicsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/_authenticated/reset-requests': typeof AuthenticatedResetRequestsRoute
   '/_authenticated/revenue': typeof AuthenticatedRevenueRoute
   '/_authenticated/science-lab': typeof AuthenticatedScienceLabRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
@@ -166,6 +185,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/forgot-password'
     | '/sign-in'
     | '/chemistry'
     | '/credits'
@@ -174,6 +194,7 @@ export interface FileRouteTypes {
     | '/physics'
     | '/profile'
     | '/reports'
+    | '/reset-requests'
     | '/revenue'
     | '/science-lab'
     | '/settings'
@@ -182,6 +203,7 @@ export interface FileRouteTypes {
     | '/users'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/forgot-password'
     | '/sign-in'
     | '/chemistry'
     | '/credits'
@@ -190,6 +212,7 @@ export interface FileRouteTypes {
     | '/physics'
     | '/profile'
     | '/reports'
+    | '/reset-requests'
     | '/revenue'
     | '/science-lab'
     | '/settings'
@@ -200,6 +223,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_authenticated'
+    | '/forgot-password'
     | '/sign-in'
     | '/_authenticated/chemistry'
     | '/_authenticated/credits'
@@ -208,6 +232,7 @@ export interface FileRouteTypes {
     | '/_authenticated/physics'
     | '/_authenticated/profile'
     | '/_authenticated/reports'
+    | '/_authenticated/reset-requests'
     | '/_authenticated/revenue'
     | '/_authenticated/science-lab'
     | '/_authenticated/settings'
@@ -219,6 +244,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   SignInRoute: typeof SignInRoute
 }
 
@@ -229,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/sign-in'
       fullPath: '/sign-in'
       preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -285,6 +318,13 @@ declare module '@tanstack/react-router' {
       path: '/revenue'
       fullPath: '/revenue'
       preLoaderRoute: typeof AuthenticatedRevenueRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/reset-requests': {
+      id: '/_authenticated/reset-requests'
+      path: '/reset-requests'
+      fullPath: '/reset-requests'
+      preLoaderRoute: typeof AuthenticatedResetRequestsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/reports': {
@@ -347,6 +387,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedPhysicsRoute: typeof AuthenticatedPhysicsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedResetRequestsRoute: typeof AuthenticatedResetRequestsRoute
   AuthenticatedRevenueRoute: typeof AuthenticatedRevenueRoute
   AuthenticatedScienceLabRoute: typeof AuthenticatedScienceLabRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
@@ -364,6 +405,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedPhysicsRoute: AuthenticatedPhysicsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedResetRequestsRoute: AuthenticatedResetRequestsRoute,
   AuthenticatedRevenueRoute: AuthenticatedRevenueRoute,
   AuthenticatedScienceLabRoute: AuthenticatedScienceLabRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
@@ -379,6 +421,7 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   SignInRoute: SignInRoute,
 }
 export const routeTree = rootRouteImport

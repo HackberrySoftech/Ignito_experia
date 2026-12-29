@@ -1,0 +1,60 @@
+/**
+ * Synthetic slides for the virtual microscope. `field` tells the browser what to draw; nothing is a real patient sample.
+ * kind bacteria: organism slug + stain. blood: smear id of bloodCellEngine. fungus, parasite: organism slug. tissue: pattern name.
+ */
+const s = (slug, name, type, field, description, stain, seen, extra = {}) => ({ slug, name, type, field, description, stain: stain || null, seen, ...extra });
+const bacteria = (o, name, stain, description, seen, extra) => s(`slide-${o}${extra?.suffix || ""}`, name, "bacteria", { kind: "bacteria", organism: o, stain, pus: extra?.pus || 0 }, description, stain, { 40: "Only tiny dots can be seen.", 100: "Single cells are just visible.", 400: "Shape and arrangement begin to show.", 1000: seen }, { organism: o });
+const blood = (id, name, description, seen) => s(`smear-${id}`, name, "blood", { kind: "blood", smear: id }, description, null, { 40: "An even pink film of red cells.", 100: "Red cells separate and white cells show as purple dots.", 400: "Single red cells and white cell nuclei are clear.", 1000: seen }, { cell: id });
+const org = (type, o, name, description, seen, low = "Objects appear as small shapes.") => s(`slide-${o}`, name, type, { kind: type, organism: o }, description, null, { 40: low, 100: "The outline is clear.", 400: seen, 1000: "Fine detail of single cells." }, { organism: o });
+const tissue = (id, name, description, seen, type = "tissue", o) => s(`tissue-${id}`, name, type, { kind: "tissue", pattern: id }, description, null, { 40: "The overall layout of the tissue.", 100: seen, 400: "Single cells and nuclei.", 1000: "Detail of single cells." }, { organism: o });
+export const SPECIMENS = [
+  bacteria("staphylococcus-aureus", "Staphylococcus aureus, Gram stain", "gram", "Smear of a synthetic culture.", "Violet cocci in grape-like clusters."),
+  bacteria("streptococcus-pyogenes", "Streptococcus pyogenes, Gram stain", "gram", "Smear of a synthetic culture.", "Violet cocci in chains."),
+  bacteria("streptococcus-pneumoniae", "Streptococcus pneumoniae, Gram stain", "gram", "Synthetic sputum smear with neutrophils.", "Violet lancet-shaped pairs beside neutrophils.", { pus: 1 }),
+  bacteria("streptococcus-pneumoniae", "Streptococcus pneumoniae, capsule stain", "capsule", "Smear of a synthetic culture.", "Violet pairs, each with a pale halo.", { suffix: "-capsule" }),
+  bacteria("escherichia-coli", "Escherichia coli, Gram stain", "gram", "Smear of a synthetic culture.", "Pink rods, single and in pairs."),
+  bacteria("bacillus-subtilis", "Bacillus subtilis, endospore stain", "endospore", "Smear of an old synthetic culture.", "Green spores inside pink-red rods."),
+  bacteria("neisseria-gonorrhoeae", "Neisseria gonorrhoeae, Gram stain", "gram", "Synthetic smear with neutrophils.", "Pink bean-shaped pairs, many next to neutrophils.", { pus: 1 }),
+  bacteria("vibrio-cholerae", "Vibrio cholerae, simple stain", "simple", "Smear of a synthetic culture.", "Blue comma-shaped rods."),
+  bacteria("mycobacterium-tuberculosis", "Mycobacterium tuberculosis, acid-fast stain", "acid-fast", "Synthetic sputum smear.", "Thin red rods on a blue background."),
+  bacteria("treponema-pallidum", "Treponema pallidum, dark background", "negative", "Synthetic preparation.", "Fine clear corkscrews on a dark field."),
+  bacteria("pseudomonas-aeruginosa", "Pseudomonas aeruginosa, Gram stain", "gram", "Smear of a synthetic culture.", "Thin pink rods."),
+  blood("normal", "Normal blood smear", "Synthetic smear with all five white cell types.", "Red cells with a pale centre, white cells and small platelets."),
+  blood("iron", "Blood smear: small pale cells", "Synthetic smear with an iron deficiency pattern.", "Small red cells with a wide pale centre."),
+  blood("megaloblastic", "Blood smear: large cells", "Synthetic smear with a B12 or folate deficiency pattern.", "Large oval red cells."),
+  blood("sickle", "Blood smear: sickle cells", "Synthetic smear with a sickle cell pattern.", "Crescent-shaped cells and target cells among normal ones."),
+  blood("bacterial", "Blood smear: many neutrophils", "Synthetic smear with raised neutrophils.", "Most white cells have lobed nuclei."),
+  blood("viral", "Blood smear: many lymphocytes", "Synthetic smear with raised lymphocytes.", "Most white cells have a round, dark nucleus."),
+  blood("parasitic", "Blood smear: many eosinophils", "Synthetic smear with raised eosinophils.", "Many cells with two lobes and orange granules."),
+  s("smear-platelets", "Platelets, blood smear", "platelets", { kind: "blood", smear: "normal", platelets: 6 }, "Synthetic platelet-rich smear.", null, { 40: "An even pink film.", 100: "Fine purple dust between the red cells.", 400: "Small purple dots.", 1000: "Purple granular discs, 2 to 3 µm wide." }, { cell: "platelet" }),
+  s("smear-malaria", "Malaria blood smear", "parasite", { kind: "blood", smear: "normal", parasite: "plasmodium-falciparum" }, "Synthetic thin smear with Plasmodium falciparum.", null, { 40: "An even pink film.", 100: "Red cells separate.", 400: "Dark dots lie in some red cells.", 1000: "Thin rings with one or two dots inside red cells." }, { organism: "plasmodium-falciparum" }),
+  org("fungus", "candida-albicans", "Candida albicans", "Synthetic stained yeast preparation.", "Oval budding yeast and pseudohyphae."),
+  org("fungus", "cryptococcus-neoformans", "Cryptococcus neoformans, India ink", "Synthetic ink preparation.", "Round yeast with a wide clear capsule."),
+  org("fungus", "aspergillus-niger", "Aspergillus niger", "Synthetic blue-stained mould preparation.", "Round heads covered with dark spores on long stalks."),
+  org("fungus", "penicillium", "Penicillium", "Synthetic blue-stained mould preparation.", "Brush-like heads with chains of spores."),
+  org("fungus", "rhizopus", "Rhizopus", "Synthetic blue-stained mould preparation.", "Wide hyphae without septa and dark round spore sacs."),
+  org("fungus", "dermatophytes", "Dermatophyte", "Synthetic blue-stained mould preparation.", "Thin septate hyphae with large spindle-shaped spores."),
+  org("parasite", "entamoeba-histolytica", "Entamoeba histolytica", "Synthetic stained preparation.", "Irregular cells with one nucleus and swallowed red cells."),
+  org("parasite", "giardia-lamblia", "Giardia lamblia", "Synthetic stained preparation.", "Pear-shaped cells with two nuclei, like a face."),
+  org("parasite", "trypanosoma", "Trypanosoma, blood smear", "Synthetic thin smear.", "Curved cells with a wavy membrane between red cells."),
+  org("parasite", "trichomonas-vaginalis", "Trichomonas vaginalis", "Synthetic stained preparation.", "Pear-shaped cells with flagella at the front."),
+  org("parasite", "balantidium-coli", "Balantidium coli", "Synthetic stained preparation.", "Very large cells with cilia and a kidney-shaped nucleus."),
+  org("parasite", "ascaris-lumbricoides", "Ascaris egg", "Synthetic preparation of eggs.", "Round eggs with a thick knobbly shell."),
+  org("parasite", "enterobius-vermicularis", "Pinworm eggs", "Synthetic tape preparation.", "Oval eggs that are flat on one side."),
+  org("parasite", "schistosoma", "Schistosoma eggs", "Synthetic preparation of eggs.", "Large eggs with a spine at the side."),
+  tissue("onion", "Onion skin, iodine stain", "Plant cells in one layer.", "Long cells in a brick pattern, each with a wall and a nucleus.", "plant", "plant-cell"),
+  tissue("leaf", "Water plant leaf", "Living plant cells with chloroplasts.", "Box-shaped cells with green chloroplasts along the wall.", "plant", "plant-cell"),
+  tissue("cheek", "Cheek cells, methylene blue", "Animal cells from the inside of the cheek.", "Flat irregular cells with a small dark nucleus and no wall.", "animal", "cheek-epithelial-cell"),
+  tissue("skin", "Skin section", "Layers of skin, H&E colours.", "A layered epidermis lies over pink dermis."),
+  tissue("muscle", "Skeletal muscle section", "Long striped fibres, H&E colours.", "Parallel fibres with cross stripes and nuclei at the edge."),
+  tissue("cardiac", "Heart muscle section", "Branched fibres, H&E colours.", "Branching fibres with central nuclei and dark discs."),
+  tissue("liver", "Liver section", "Plates of liver cells, H&E colours.", "Rows of cells point towards a central vein."),
+  tissue("liver-fatty", "Fatty liver section", "Liver with fat droplets, H&E colours.", "Round clear fat droplets push the nuclei aside."),
+  tissue("kidney", "Kidney section", "Cortex with glomeruli, H&E colours.", "Round glomeruli lie among many tubules."),
+  tissue("lung", "Lung section", "Air sacs, H&E colours.", "Thin walls surround empty air spaces."),
+  tissue("lung-pneumonia", "Lung section: pneumonia", "Air sacs filled with cells, H&E colours.", "Air spaces are filled with neutrophils and fluid."),
+  tissue("intestine", "Small intestine section", "Villi and crypts, H&E colours.", "Finger-like villi with clear goblet cells."),
+  tissue("nerve", "Nerve tissue, silver stain colours", "Neurons in the spinal cord.", "Large star-shaped cells with long processes."),
+  s("structures-bacteria", "Mixed bacterial shapes", "microbial-structures", { kind: "bacteria", mix: ["form-staphylococci", "form-streptococci", "escherichia-coli", "vibrio-cholerae", "form-spirochetes"], stain: "simple" }, "Synthetic mix of forms for comparison.", "simple", { 40: "Tiny dots.", 100: "Dots and lines.", 400: "Clusters, chains and rods can be told apart.", 1000: "Clusters, chains, rods, commas and spirals." }),
+  s("structures-gram-mix", "Gram stain: mixed smear", "microbial-structures", { kind: "bacteria", mix: ["staphylococcus-aureus", "escherichia-coli"], stain: "gram" }, "Synthetic mix of Gram-positive cocci and Gram-negative rods.", "gram", { 40: "Tiny dots.", 100: "Violet and pink dots.", 400: "Violet clusters and pink rods.", 1000: "Violet cocci in clusters and pink rods side by side." }),
+];

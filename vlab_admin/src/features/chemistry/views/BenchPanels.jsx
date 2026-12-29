@@ -20,7 +20,7 @@ export function StationControls({ id }) {
   // A slider sends one operation when it is released, not one for every step it passes.
   const slider = (key, label, min, max, step, value, unit) => (
     <label className='block text-sm'><span className='flex justify-between'><span>{label}</span><b className='tabular-nums'>{draft?.key === key ? draft.value : value} {unit}</b></span>
-      <input type='range' className='w-full accent-[#1b5fbe]' min={min} max={max} step={step} value={draft?.key === key ? draft.value : value} onChange={(e) => setDraft({ key, value: Number(e.target.value) })}
+      <input type='range' className='w-full accent-primary' min={min} max={max} step={step} value={draft?.key === key ? draft.value : value} onChange={(e) => setDraft({ key, value: Number(e.target.value) })}
         onPointerUp={() => { if (draft) set({ [key]: draft.value }); setDraft(null) }} onKeyUp={() => { if (draft) set({ [key]: draft.value }); setDraft(null) }} onBlur={() => { if (draft) set({ [key]: draft.value }); setDraft(null) }} /></label>
   )
   return (

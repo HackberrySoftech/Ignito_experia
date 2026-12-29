@@ -11,7 +11,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Html, Line } from '@react-three/drei'
+import { Line } from '@react-three/drei'
+import { SceneHtml as Html } from '@/components/lab-shell/SceneHtml'
 import * as THREE from 'three'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { SimLayout } from '../../engine/Shell'

@@ -7,6 +7,7 @@ import { listAwsLabs } from "../services/awsLabs/awsLabService.js";
 import { chemistryCatalogLabs } from "../services/chemistry/catalogue.js";
 import { physicsCatalogLabs } from "../services/physics/catalogue.js";
 import { isMathematicsVirtualRow, mathematicsCatalogLabs } from "../services/mathematics/catalogue.js";
+import { biologyCatalogLabs, isBiologyVirtualRow } from "../biology/services/catalogue.js";
 
 // AWS console labs appear in the catalog as kind "aws-console" once the feature is enabled.
 const awsConsoleCatalogLabs = () =>
@@ -51,6 +52,7 @@ export const mergeVirtualCatalogLabs = (dbLabs, extraLabs) => {
     if (exId === "physics-virtual-lab" && hasPhysics) return false;
     if (exId === "chemistry-virtual-lab" && hasChemistry) return false;
     if (exId === "mathematics-virtual-lab" && dbLabs.some(isMathematicsVirtualRow)) return false;
+    if (exId === "biology-virtual-lab" && dbLabs.some(isBiologyVirtualRow)) return false;
     return true;
   });
   return [...dbLabs, ...filteredExtras];
@@ -59,7 +61,7 @@ export const mergeVirtualCatalogLabs = (dbLabs, extraLabs) => {
 export const labsListHandler = async ({ queryStringParameters } = {}) => {
   try {
     const dbLabs = await labService.getAllActive();
-    const rawLabs = mergeVirtualCatalogLabs(dbLabs, [...awsConsoleCatalogLabs(), ...chemistryCatalogLabs(), ...physicsCatalogLabs(), ...mathematicsCatalogLabs()]);
+    const rawLabs = mergeVirtualCatalogLabs(dbLabs, [...awsConsoleCatalogLabs(), ...chemistryCatalogLabs(), ...physicsCatalogLabs(), ...mathematicsCatalogLabs(), ...biologyCatalogLabs()]);
     const withCategories = await attachLiveCategoriesToLabs(rawLabs);
     const labs = withCategories.map(enrichLabWithCatalog);
     return ok({
@@ -89,7 +91,7 @@ export const labsGetHandler = async ({ pathParameters }) => {
   try {
     const labId = pathParameters?.labId;
     const lab = enrichLabWithCatalog(
-      (await labService.getById(labId)) || [...awsConsoleCatalogLabs(), ...chemistryCatalogLabs(), ...physicsCatalogLabs(), ...mathematicsCatalogLabs()].find((l) => l.id === labId) || null,
+      (await labService.getById(labId)) || [...awsConsoleCatalogLabs(), ...chemistryCatalogLabs(), ...physicsCatalogLabs(), ...mathematicsCatalogLabs(), ...biologyCatalogLabs()].find((l) => l.id === labId) || null,
     );
     if (!lab) return notFound("Lab not found");
     return ok({ lab, levels: getCatalog().levels });

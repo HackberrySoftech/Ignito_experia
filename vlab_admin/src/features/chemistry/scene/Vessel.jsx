@@ -210,7 +210,7 @@ export function Vessel({ vessel: v, ds, position, highlight, selected, dragging,
       {v.handStir > 0 && <GlassRod top={height} radius={radius} />}
       {v.reflux && <Condenser y={height - 0.1} />}
       {probes.map((p, i) => <Probe key={p} kind={p} top={height} x={(i - (probes.length - 1) / 2) * Math.min(0.24, rimRadius(v.type))} />)}
-      {(highlight || selected) && <mesh rotation-x={-Math.PI / 2} position-y={-0.01} raycast={none}><ringGeometry args={[radius + 0.06, radius + 0.12, 40]} /><meshBasicMaterial color={highlight === 'ok' ? '#0b8f5a' : highlight === 'no' ? '#c03232' : '#1b5fbe'} transparent opacity={0.9} /></mesh>}
+      {(highlight || selected) && <mesh rotation-x={-Math.PI / 2} position-y={-0.01} raycast={none}><ringGeometry args={[radius + 0.06, radius + 0.12, 40]} /><meshBasicMaterial color={highlight === 'ok' ? '#0b8f5a' : highlight === 'no' ? '#c03232' : '#334155'} transparent opacity={0.9} /></mesh>}
       {label && (
         <Tag position={[0, height + (v.reflux ? 1.75 : 0.16), 0]} on={Boolean(selected)} lines={[v.label, !liquid.empty && `${liquid.volumeMl.toFixed(liquid.volumeMl < 10 ? 1 : 0)} mL${Math.abs(v.tempC - 25) > 1 ? ` · ${v.tempC.toFixed(0)} °C` : ''}`]} />
       )}

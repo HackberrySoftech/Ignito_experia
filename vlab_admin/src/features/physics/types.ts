@@ -1,21 +1,3 @@
-export type PhysicsNavKey =
-  | 'home'
-  | 'catalogue'
-  | 'mechanics'
-  | 'electricity'
-  | 'magnetism'
-  | 'optics'
-  | 'waves'
-  | 'thermodynamics'
-  | 'modern'
-  | 'electronics'
-  | 'laser-optics'
-  | 'solid-state'
-  | 'instruments'
-  | 'my-simulations'
-  | 'saved'
-  | 'resources'
-
 export interface PhysicsCategory {
   id: string
   name: string

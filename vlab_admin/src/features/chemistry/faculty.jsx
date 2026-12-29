@@ -1,4 +1,5 @@
 /** Faculty review of chemistry submissions, always limited to the signed-in university by the API. */
+import '@/components/lab-shell/lab-shell.css'
 import { useState } from 'react'
 import { ArrowLeft, Printer } from 'lucide-react'
 import { Header } from '@/components/layout/header'

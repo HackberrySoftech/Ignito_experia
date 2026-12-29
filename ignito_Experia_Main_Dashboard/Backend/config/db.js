@@ -15,6 +15,7 @@ const pool = mysql.createPool({
 import fs from "fs";
 import path from "path";
 import bcrypt from "bcryptjs";
+import { ensurePasswordRecoverySchema } from "../lib/passwordRecoverySchema.js";
 
 export async function verifyDbConnection() {
   let conn;
@@ -100,6 +101,9 @@ export async function verifyDbConnection() {
 
     // Drop login stored procedure if it exists
     await conn.query("DROP PROCEDURE IF EXISTS `sp_Owner_Auth_Login`;");
+
+    // Ensure non-email / non-SMS password recovery tables exist
+    await ensurePasswordRecoverySchema(conn);
 
     // 3. Check if schema needs to be run (e.g. if labs table doesn't exist)
     const [tables] = await conn.query(`SHOW TABLES LIKE 'labs';`);

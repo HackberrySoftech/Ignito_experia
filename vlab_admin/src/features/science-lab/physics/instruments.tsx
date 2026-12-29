@@ -5,7 +5,8 @@
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
-import { Html, Line } from '@react-three/drei'
+import { Line } from '@react-three/drei'
+import { SceneHtml as Html } from '@/components/lab-shell/SceneHtml'
 import type { V3 } from '../engine/three'
 import { Btn } from '../engine/ui'
 

@@ -241,9 +241,12 @@ export default function SignInPage() {
                   {errors.password && (
                     <p className="text-destructive text-xs mt-1">{errors.password.message}</p>
                   )}
-                  <a href="#" className="absolute right-0 -top-0.5 text-xs font-medium text-slate-500 hover:opacity-75">
+                  <Link
+                    to="/forgot-password"
+                    className="absolute right-0 -top-0.5 text-xs font-medium text-[#BE2126] hover:underline"
+                  >
                     Forgot password?
-                  </a>
+                  </Link>
                 </div>
 
                 <button

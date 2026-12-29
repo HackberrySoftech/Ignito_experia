@@ -6,6 +6,7 @@ import { listAwsLabs } from "./awsLabs/awsLabService.js";
 import { chemistryCatalogLabs } from "./chemistry/catalogue.js";
 import { physicsCatalogLabs } from "./physics/catalogue.js";
 import { isMathematicsVirtualRow, mathematicsCatalogLabs } from "./mathematics/catalogue.js";
+import { biologyCatalogLabs, isBiologyVirtualRow } from "../biology/services/catalogue.js";
 
 const awsConsoleCatalogLabs = () =>
   awsLabsInfra.enabled
@@ -84,12 +85,13 @@ export async function getVisibleCatalogLabs(query = {}) {
     const title = String(l.title || "").toLowerCase();
     return id.includes("chemistry") || /\bchem\b/.test(id) || (String(l.runtimeType || "").toLowerCase() === "browser" && (title.includes("chemistry") || /\bchem\b/.test(title)));
   });
-  const extras = [...awsConsoleCatalogLabs(), ...chemistryCatalogLabs(), ...physicsCatalogLabs(), ...mathematicsCatalogLabs()].filter((ex) => {
+  const extras = [...awsConsoleCatalogLabs(), ...chemistryCatalogLabs(), ...physicsCatalogLabs(), ...mathematicsCatalogLabs(), ...biologyCatalogLabs()].filter((ex) => {
     const exId = String(ex.id || ex.labCode || "").toLowerCase();
     if (seenIds.has(exId)) return false;
     if (exId === "physics-virtual-lab" && hasPhysics) return false;
     if (exId === "chemistry-virtual-lab" && hasChemistry) return false;
     if (exId === "mathematics-virtual-lab" && dbLabs.some(isMathematicsVirtualRow)) return false;
+    if (exId === "biology-virtual-lab" && dbLabs.some(isBiologyVirtualRow)) return false;
     return true;
   });
   const baseLabs = [...dbLabs, ...extras];

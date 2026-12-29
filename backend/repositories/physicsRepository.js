@@ -126,7 +126,7 @@ export async function getExperiment(id, { includeUnpublished = false } = {}) {
     number: r.Number, slug: r.Slug, title: r.Title, summary: r.Summary || "",
     difficulty: r.Difficulty, engineKey: r.EngineKey, solverKey: r.SolverKey, sceneKey: r.SceneKey,
     modelType: r.ModelType, durationMinutes: r.DurationMinutes, status: r.Status,
-    version: r.Version, isFeatured: Boolean(r.IsFeatured), updatedAt: r.UpdatedAt,
+    version: r.Version, isFeatured: Boolean(r.IsFeatured), metadata: parseJson(r.MetadataJson, {}), updatedAt: r.UpdatedAt,
     theory: theory ? {
       introduction: theory.Introduction, objective: theory.Objective, theoryText: theory.TheoryText,
       physicalLaws: parseJson(theory.PhysicalLawsJson, []), setupDescription: theory.SetupDescription,

@@ -53,7 +53,7 @@ export function LabDetailsDialog({ lab, allLabs, completedLabIds, open, onOpenCh
   const tokens = tokensOf(lab)
   const isAwsConsole = lab.kind === 'aws-console'
   // Runs in the browser: free, and its description comes with the lab record.
-  const isChemistry = lab.kind === 'chemistry-virtual'
+  const isChemistry = lab.kind === 'chemistry-virtual' || lab.kind === 'biology-virtual'
   // FREE lab (Owner setting): no tokens, Start Lab directly.
   const isFree = Boolean(lab.isFree)
 

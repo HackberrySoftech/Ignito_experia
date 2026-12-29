@@ -32,7 +32,7 @@ export function Guide() {
 export function Background() {
   const { experiment: e, ds } = useLab((s) => s.run)
   return (
-    <div className='mx-auto grid w-full max-w-5xl gap-4 p-4 md:grid-cols-2'>
+    <div className='grid w-full gap-4 p-4 md:grid-cols-2'>
       <Panel title='Objective' className='md:col-span-2' action={<Accuracy level={e.accuracy} />}><p className='text-sm'>{e.objective}</p></Panel>
       <Panel title='Theory' className='md:col-span-2'><div className='space-y-2 text-sm leading-relaxed'>{e.theory.map((t) => <p key={t}>{t}</p>)}</div>{e.equations?.length > 0 && <ul className='mt-3 space-y-1 rounded-md bg-muted p-3'>{e.equations.map((q) => <li key={q}>{q}</li>)}</ul>}</Panel>
       <Panel title='Chemicals'><ul className='space-y-1 text-sm'>{e.chemicals.map((id) => <li key={id}>{ds.chemicalById[id]?.name || id} {ds.chemicalById[id]?.hazard && <span className='text-muted-foreground'>· {ds.chemicalById[id].hazard}</span>}</li>)}{!e.chemicals.length && <li>None</li>}</ul></Panel>
@@ -73,7 +73,7 @@ export function Results({ onSubmitted }) {
     try { onSubmitted((await submit()).id) } catch (x) { setState(x.message || 'The report could not be submitted. Your work is kept; try again.') }
   }
   return (
-    <div className='mx-auto w-full max-w-5xl space-y-4 p-4'>
+    <div className='w-full space-y-4 p-4'>
       <Panel title={e.table?.title || 'Readings'}><Readings readings={world.readings} /></Panel>
       {spectrum && <Panel title={`Spectrum of ${spectrum.label}`}><Graph points={spectrum.rows.map((r) => ({ x: r.wavelength, y: r.absorbance }))} xLabel='Wavelength (nm)' yLabel='Absorbance' dots={false} /></Panel>}
       {graph && <Panel title={graph.title}><ExperimentGraph graph={graph} height={300} /></Panel>}

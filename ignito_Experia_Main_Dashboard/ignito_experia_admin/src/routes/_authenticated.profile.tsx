@@ -14,6 +14,7 @@ import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { apiRequest, OWNER_API_BASE } from '@/services/api'
+import { AccountRecoveryCard } from '@/components/auth/AccountRecoveryCard'
 
 export const Route = createFileRoute('/_authenticated/profile')({
   component: ProfilePage,
@@ -299,6 +300,10 @@ export default function ProfilePage() {
             </CardFooter>
           </Card>
         </form>
+
+        <div className="mt-8">
+          <AccountRecoveryCard />
+        </div>
       </Main>
     </>
   )

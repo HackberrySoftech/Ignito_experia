@@ -1,0 +1,111 @@
+/**
+ * Guided procedures. Each step needs one tool on one target; `seconds` is the length of its animation.
+ * Simplified for education: they show the order and purpose of the stages, not clinical technique.
+ */
+export const PROCEDURES = {
+  appendectomy: [
+    { id: "prepare", title: "Prepare the skin", text: "Clean the skin over the right lower abdomen with antiseptic.", tool: "antiseptic", target: "Incision site", seconds: 3, done: "Skin prepared. Antiseptic lowers the number of bacteria that could enter the wound." },
+    { id: "incise", title: "Make the incision", text: "Open the skin along the marked line with the scalpel.", tool: "scalpel", target: "Incision site", seconds: 3.5, done: "Incision made over McBurney’s point, one third of the way from the hip bone to the navel." },
+    { id: "expose", title: "Expose the appendix", text: "Hold the wound open with the retractor.", tool: "retractor", target: "Incision site", seconds: 3, done: "Caecum and appendix exposed. The appendix is swollen, red and tense." },
+    { id: "clamp", title: "Clamp the base", text: "Clamp the base of the appendix with the hemostat to control its blood supply.", tool: "hemostat", target: "Appendix base", seconds: 2.5, done: "Base clamped. The appendicular artery in the mesoappendix is closed." },
+    { id: "ligate", title: "Tie off the stump", text: "Pass a suture around the base next to the caecum.", tool: "suture-needle", target: "Appendix base", seconds: 3, done: "Two ligatures secure the stump so bowel contents cannot leak." },
+    { id: "divide", title: "Divide the appendix", text: "Cut between the clamp and the ligature with scissors.", tool: "scissors", target: "Appendix base", seconds: 2.5, done: "Appendix and mesoappendix divided." },
+    { id: "remove", title: "Remove the appendix", text: "Lift the appendix out with forceps.", tool: "forceps", target: "Appendix tip", seconds: 3.5, done: "Appendix removed. It is sent for histology to confirm the diagnosis." },
+    { id: "close", title: "Close the wound", text: "Suture the wound layers.", tool: "suture-needle", target: "Incision site", seconds: 4, done: "Wound closed. Procedure complete." },
+  ],
+  "brain-surgery": [
+    { id: "prepare", title: "Prepare the scalp", text: "Clean the operating site with antiseptic.", tool: "antiseptic", target: "Craniotomy site", seconds: 3, done: "Scalp prepared over the planned bone flap." },
+    { id: "incise", title: "Open the scalp", text: "Cut a curved scalp flap with the scalpel.", tool: "scalpel", target: "Craniotomy site", seconds: 3, done: "Scalp flap reflected and the skull exposed." },
+    { id: "drill", title: "Drill burr holes", text: "Drill burr holes around the edge of the planned flap.", tool: "drill", target: "Craniotomy site", seconds: 4, done: "Burr holes made and joined to free a bone flap." },
+    { id: "flap", title: "Lift the bone flap", text: "Lift the free bone flap away with forceps.", tool: "forceps", target: "Craniotomy site", seconds: 3, done: "Bone flap raised and the dura opened. The brain surface is visible." },
+    { id: "inspect", title: "Inspect the lesion", text: "Use the endoscope to light and inspect the lesion.", tool: "endoscope", target: "Lesion", seconds: 3, done: "Lesion seen in the frontal lobe, with a visible border against normal cortex." },
+    { id: "resect", title: "Remove the lesion", text: "Remove the lesion in small pieces with suction.", tool: "suction", target: "Lesion", seconds: 5, done: "Lesion removed. Nearby speech and motor cortex is preserved." },
+    { id: "haemostasis", title: "Control bleeding", text: "Close the small bleeding vessels with the hemostat.", tool: "hemostat", target: "Lesion", seconds: 2.5, done: "The cavity is dry. Bleeding inside the closed skull would raise pressure." },
+    { id: "close", title: "Replace the flap and close", text: "Replace the bone flap and suture the scalp.", tool: "suture-needle", target: "Craniotomy site", seconds: 4, done: "Bone flap fixed and scalp closed. Procedure complete." },
+  ],
+  "coronary-stent": [
+    { id: "angiogram", title: "Show the blockage", text: "Inject contrast into the coronary artery to find the narrowing.", tool: "contrast", target: "Coronary ostium", seconds: 3, done: "The angiogram shows a severe narrowing of the left anterior descending artery." },
+    { id: "wire", title: "Pass the guidewire", text: "Advance the guidewire through the artery and across the blockage.", tool: "guidewire", target: "Coronary ostium", seconds: 4, done: "Guidewire across the lesion. It is the rail for every later device." },
+    { id: "position", title: "Position the stent", text: "Slide the balloon catheter with its stent to the blockage.", tool: "balloon-stent", target: "Blockage", seconds: 3.5, done: "Stent centred on the plaque." },
+    { id: "inflate", title: "Inflate the balloon", text: "Use the syringe to inflate the balloon and expand the stent.", tool: "syringe", target: "Blockage", seconds: 4, done: "Balloon inflated. Plaque is pressed into the wall and the stent opens." },
+    { id: "withdraw", title: "Withdraw the catheter", text: "Withdraw the balloon catheter and guidewire.", tool: "guidewire", target: "Coronary ostium", seconds: 3, done: "Catheter removed. The stent stays and holds the artery open." },
+    { id: "confirm", title: "Confirm blood flow", text: "Inject contrast again to check the flow.", tool: "contrast", target: "Coronary ostium", seconds: 3, done: "Full flow restored to the front wall of the left ventricle. Procedure complete." },
+  ],
+  "blood-sample": [
+    { id: "tourniquet", title: "Apply the tourniquet", text: "Place the tourniquet on the upper arm so the veins fill.", tool: "tourniquet", target: "Upper arm", seconds: 2.5, done: "Tourniquet applied. Veins fill because venous return is slowed." },
+    { id: "clean", title: "Choose the vein and clean", text: "Pick the best site for a routine sample and clean it with antiseptic.", tool: "antiseptic", target: "Median cubital vein", seconds: 3, done: "Median cubital vein chosen: large, close to the surface and well anchored." },
+    { id: "puncture", title: "Collect the sample", text: "Insert the needle into the cleaned vein and draw blood.", tool: "syringe", target: "Median cubital vein", seconds: 5, done: "5 mL of dark venous blood collected." },
+    { id: "release", title: "Release the tourniquet", text: "Release the tourniquet before the needle is withdrawn.", tool: "tourniquet", target: "Upper arm", seconds: 2, done: "Tourniquet released, which prevents a haematoma." },
+    { id: "dress", title: "Dress the site", text: "Withdraw the needle and press a dressing on the site.", tool: "dressing", target: "Median cubital vein", seconds: 2.5, done: "Needle withdrawn and pressure applied until bleeding stops." },
+    { id: "transfer", title: "Transfer the sample", text: "Transfer the blood to the collection tube.", tool: "test-tube", target: "Syringe", seconds: 4, done: "Sample transferred, mixed with anticoagulant and labelled. Procedure complete." },
+  ],
+  "wound-suturing": [
+    { id: "clean", title: "Clean the wound", text: "Clean the wound with antiseptic.", tool: "antiseptic", target: "Wound", seconds: 4, done: "Dirt and bacteria removed from the wound." },
+    { id: "debride", title: "Remove debris", text: "Remove the remaining debris with forceps.", tool: "forceps", target: "Wound", seconds: 3, done: "Debris removed. Foreign material would delay healing." },
+    { id: "suture", title: "Suture the wound", text: "Bring the edges together with interrupted sutures.", tool: "suture-needle", target: "Wound", seconds: 6, done: "Edges brought together without tension." },
+    { id: "trim", title: "Trim the thread", text: "Cut the suture ends with scissors.", tool: "scissors", target: "Wound", seconds: 2, done: "Suture ends trimmed." },
+    { id: "dress", title: "Dress the wound", text: "Cover the wound with a sterile dressing.", tool: "dressing", target: "Wound", seconds: 2.5, done: "Wound dressed." },
+    { id: "heal", title: "Observe healing", text: "Remove the dressing with forceps and follow the healing stages.", tool: "forceps", target: "Dressing", seconds: 12, done: "Healing complete: haemostasis, inflammation, proliferation, then remodelling into a scar." },
+  ],
+  "heart-examination": [
+    { id: "ecg", title: "Attach the ECG", text: "Connect the ECG monitor over the left ventricle.", tool: "ecg-monitor", target: "Left ventricle", seconds: 3, done: "Normal sinus rhythm at 72 beats per minute: a P wave comes before every QRS complex." },
+    { id: "listen", title: "Listen to the valves", text: "Place the stethoscope over the apex.", tool: "stethoscope", target: "Apex", seconds: 4, done: "Two clear sounds: the AV valves close first, then the aortic and pulmonary valves." },
+    { id: "chambers", title: "Look into the chambers", text: "Use the endoscope to look into the right atrium.", tool: "endoscope", target: "Right atrium", seconds: 4, done: "The section shows thin atria, a thick left ventricle and the valves between them." },
+    { id: "coronary", title: "Check the coronary arteries", text: "Inject contrast into the left anterior descending artery.", tool: "contrast", target: "Left anterior descending artery", seconds: 3.5, done: "The artery fills along its whole length. There is no blockage." },
+    { id: "shock", title: "Treat the fibrillation", text: "The monitor now shows simulated ventricular fibrillation. Use the defibrillator over the left ventricle.", tool: "defibrillator", target: "Left ventricle", seconds: 2.5, done: "The shock stopped the chaotic signals and the sinus node took over." },
+    { id: "confirm", title: "Confirm the rhythm", text: "Check the pulse sounds at the apex again.", tool: "stethoscope", target: "Apex", seconds: 3, done: "Regular heartbeat and a normal ECG. Examination complete." },
+  ],
+  "gallbladder-examination": [
+    { id: "inspect", title: "Inspect the outside", text: "Look at the fundus with the endoscope.", tool: "endoscope", target: "Fundus", seconds: 3, done: "The wall is thick and dull instead of thin and blue-green." },
+    { id: "contrast", title: "Show the bile ducts", text: "Inject contrast into the cystic duct.", tool: "contrast", target: "Cystic duct", seconds: 3.5, done: "Contrast stops at the neck: a stone blocks the way out." },
+    { id: "locate", title: "Find the stones", text: "Light the body of the gallbladder with the endoscope.", tool: "endoscope", target: "Body", seconds: 3, done: "Many stones lie at the bottom, and one is stuck in the neck." },
+    { id: "remove", title: "Remove the stones", text: "Take the stones out through the neck with forceps.", tool: "forceps", target: "Neck", seconds: 5, done: "The stones are gone and bile can flow." },
+    { id: "check", title: "Check the flow", text: "Inject contrast into the cystic duct again.", tool: "contrast", target: "Cystic duct", seconds: 3, done: "Contrast flows freely. In practice surgeons usually remove the whole gallbladder. Examination complete." },
+  ],
+  "kidney-stone-removal": [
+    { id: "contrast", title: "Show the urinary tract", text: "Inject contrast into the renal pelvis.", tool: "contrast", target: "Renal pelvis", seconds: 3.5, done: "The right renal pelvis is wide, and contrast stops in the ureter." },
+    { id: "scope", title: "Pass the endoscope", text: "Guide the endoscope into the right ureter.", tool: "endoscope", target: "Right ureter", seconds: 4, done: "A pale stone fills the ureter, and the wall round it is red." },
+    { id: "grasp", title: "Remove the stone", text: "Take hold of the stone with forceps.", tool: "forceps", target: "Right ureter", seconds: 4, done: "The stone is removed in one piece." },
+    { id: "sample", title: "Send the stone for analysis", text: "Place the stone in a specimen container.", tool: "specimen-container", target: "Right ureter", seconds: 2.5, done: "Most stones are calcium oxalate. The type guides prevention." },
+    { id: "check", title: "Check the flow", text: "Inject contrast into the renal pelvis again.", tool: "contrast", target: "Renal pelvis", seconds: 3, done: "Urine flows to the bladder again and the pressure in the kidney falls. Procedure complete." },
+  ],
+  "lung-examination": [
+    { id: "listen", title: "Listen to the healthy side", text: "Place the stethoscope on the left upper lobe.", tool: "stethoscope", target: "Left upper lobe", seconds: 3, done: "Soft, clear breath sounds." },
+    { id: "compare", title: "Compare the right side", text: "Place the stethoscope on the right lower lobe.", tool: "stethoscope", target: "Right lower lobe", seconds: 3, done: "Fine crackles: air opens small airways that contain fluid." },
+    { id: "scope", title: "Look into the bronchi", text: "Pass the endoscope through the trachea.", tool: "endoscope", target: "Trachea", seconds: 4, done: "The bronchi are red, and mucus comes from the lower lobe." },
+    { id: "sample", title: "Take a sample", text: "Collect mucus from the right lower lobe with suction.", tool: "suction", target: "Right lower lobe", seconds: 4, done: "The sample goes to the laboratory for Gram stain and culture." },
+    { id: "recover", title: "Watch the recovery", text: "Listen to the right lower lobe again after simulated treatment.", tool: "stethoscope", target: "Right lower lobe", seconds: 5, done: "The lobe clears, and air reaches the alveoli again. Examination complete." },
+  ],
+  "liver-examination": [
+    { id: "inspect", title: "Inspect the surface", text: "Look at the right lobe with the endoscope.", tool: "endoscope", target: "Right lobe", seconds: 3, done: "The liver is large, yellow and has a rounded edge." },
+    { id: "vessel", title: "Check the blood supply", text: "Inject contrast into the portal vein.", tool: "contrast", target: "Portal vein", seconds: 3.5, done: "The portal vein is open and flow is normal." },
+    { id: "prepare", title: "Prepare the biopsy site", text: "Clean the right lobe area with antiseptic.", tool: "antiseptic", target: "Right lobe", seconds: 2.5, done: "The site is ready." },
+    { id: "biopsy", title: "Take a biopsy", text: "Take a small core of tissue from the right lobe with the syringe.", tool: "syringe", target: "Right lobe", seconds: 4, done: "A thin core of tissue is taken." },
+    { id: "fix", title: "Preserve the tissue", text: "Place the tissue in the specimen container.", tool: "specimen-container", target: "Right lobe", seconds: 2.5, done: "Fixative keeps the cells as they are." },
+    { id: "microscope", title: "Look at the tissue", text: "Examine the sample with the microscope.", tool: "microscope", target: "Right lobe", seconds: 4, done: "Large round fat droplets fill the liver cells: fatty liver. Early changes can go back. Examination complete." },
+  ],
+  "skin-examination": [
+    { id: "light", title: "Inspect the mole", text: "Light the epidermis with the endoscope lamp.", tool: "endoscope", target: "Epidermis", seconds: 3, done: "The mole is uneven, has more than one colour and no clear edge." },
+    { id: "clean", title: "Clean the skin", text: "Clean the epidermis with antiseptic.", tool: "antiseptic", target: "Epidermis", seconds: 2.5, done: "The skin is clean." },
+    { id: "cut", title: "Remove the mole", text: "Cut round the mole with the scalpel.", tool: "scalpel", target: "Epidermis", seconds: 4, done: "The mole is taken out with a small border of healthy skin." },
+    { id: "sample", title: "Preserve the sample", text: "Place the tissue in the specimen container.", tool: "specimen-container", target: "Epidermis", seconds: 2.5, done: "Only histology can tell a harmless mole from melanoma." },
+    { id: "close", title: "Close the wound", text: "Suture the dermis.", tool: "suture-needle", target: "Dermis", seconds: 4, done: "The wound edges meet without tension. Examination complete." },
+  ],
+  "vessel-examination": [
+    { id: "contrast", title: "Show the narrowing", text: "Inject contrast into the lumen.", tool: "contrast", target: "Lumen", seconds: 3.5, done: "The stream of contrast gets thin in the middle of the vessel." },
+    { id: "inside", title: "Look at the inner layer", text: "Light the tunica intima with the endoscope.", tool: "endoscope", target: "Tunica intima", seconds: 3.5, done: "A yellow plaque lies under the inner layer and pushes into the lumen." },
+    { id: "wall", title: "Compare the wall layers", text: "Hold the tunica externa aside with the retractor.", tool: "retractor", target: "Tunica externa", seconds: 3, done: "The muscle layer is thick here, because arteries carry high pressure." },
+    { id: "stent", title: "Open the vessel", text: "Expand the stent in the lumen.", tool: "balloon-stent", target: "Lumen", seconds: 4.5, done: "The plaque is pressed into the wall and the lumen is wide again." },
+    { id: "check", title: "Check the flow", text: "Inject contrast into the lumen again.", tool: "contrast", target: "Lumen", seconds: 3, done: "Contrast fills the full width. Flow through a tube grows with the fourth power of its radius. Examination complete." },
+  ],
+};
+/** What the examinations show: the disease on the organ, the step that removes it, and the step that opens the organ. */
+export const EXAMINATIONS = {
+  "heart-examination": { disease: null, section: "chambers", rhythm: { before: "sinus", from: "coronary", then: "vfib", cured: "shock" } },
+  "gallbladder-examination": { disease: "gallstones", cured: "remove" },
+  "kidney-stone-removal": { disease: "kidney-stones", cured: "grasp" },
+  "lung-examination": { disease: "pneumonia", cured: "recover" },
+  "liver-examination": { disease: "fatty-liver", cured: null },
+  "skin-examination": { disease: null, mole: "cut" },
+  "vessel-examination": { disease: "atherosclerosis", cured: "stent" },
+};
