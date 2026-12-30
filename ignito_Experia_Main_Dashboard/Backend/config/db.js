@@ -270,6 +270,7 @@ export async function verifyDbConnection() {
     await ensureLabDetailsTables(conn);
     await ensureLabCategoriesTables(conn);
     await ensureLabAccessTypeColumn(conn);
+    await ensureLabRuntimeTypeColumn(conn);
   } catch (err) {
     console.error("[DB] Failed to initialize database:", err.message);
     try {
@@ -366,6 +367,21 @@ export async function ensureLabCategoriesTables(conn) {
     console.log("[DB] Lab categories tables verified/created successfully.");
   } catch (err) {
     console.error("[DB] Could not create lab categories tables:", err.message);
+  }
+}
+
+/**
+ * labs.RuntimeType as VARCHAR(50), as in schema.sql (database/009_lab_runtime_type.sql). Older databases have an ENUM
+ * without 'browser', the type of a lab without a container, so creating such a lab failed. Existing values stay as they are.
+ */
+export async function ensureLabRuntimeTypeColumn(conn) {
+  try {
+    const [[column]] = await conn.query("SHOW COLUMNS FROM `labs` LIKE 'RuntimeType'");
+    if (!column || !/^enum/i.test(column.Type)) return;
+    await conn.query("ALTER TABLE `labs` MODIFY COLUMN `RuntimeType` VARCHAR(50) NOT NULL DEFAULT 'ide'");
+    console.log("[DB] labs.RuntimeType now accepts every runtime type.");
+  } catch (err) {
+    console.error("[DB] Could not update labs.RuntimeType:", err.message);
   }
 }
 
