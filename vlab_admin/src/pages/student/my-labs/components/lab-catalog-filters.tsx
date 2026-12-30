@@ -16,7 +16,16 @@ const KIND_OPTIONS = [
   { value: 'aws-console', label: 'Cloud console' },
 ]
 
-/** Filters (level multi-select, category, kind), hides retired labs, sorts by level order then title. */
+/** Free for the student: set FREE by the Owner, or a built-in virtual lab (no tokens either). */
+export const isFreeCatalogLab = (lab: Lab) => Boolean(lab.isFree) || String(lab.kind || '').endsWith('-virtual')
+
+/** Moves the groups that contain a free lab to the front; the order is otherwise kept (stable sort). */
+export function freeLabGroupsFirst<T extends { labs: Lab[] }>(groups: T[]): T[] {
+  const rank = (g: T) => (g.labs.some(isFreeCatalogLab) ? 0 : 1)
+  return [...groups].sort((a, b) => rank(a) - rank(b))
+}
+
+/** Filters (level multi-select, category, kind), hides retired labs, sorts free labs first, then by level order and title. */
 export function applyCatalogFilters<T extends Lab>(labs: T[], filters: LabCatalogFilterState): T[] {
   return labs
     .filter((l) => String(l.catalogStatus || '').toLowerCase() !== 'retired')
@@ -29,6 +38,7 @@ export function applyCatalogFilters<T extends Lab>(labs: T[], filters: LabCatalo
     .filter((l) => filters.kind === 'all' || String(l.kind || 'container') === filters.kind)
     .sort(
       (a, b) =>
+        Number(isFreeCatalogLab(b)) - Number(isFreeCatalogLab(a)) ||
         (Number(a.levelOrder) || 99) - (Number(b.levelOrder) || 99) ||
         String(a.title || a.name || '').localeCompare(String(b.title || b.name || ''))
     )

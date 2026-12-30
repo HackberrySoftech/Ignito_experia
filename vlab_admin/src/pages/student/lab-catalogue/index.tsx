@@ -7,6 +7,7 @@ import {
   LabCatalogFilters,
   EMPTY_CATALOG_FILTERS,
   applyCatalogFilters,
+  freeLabGroupsFirst,
   type LabCatalogFilterState,
 } from '../my-labs/components/lab-catalog-filters';
 import { LabDetailsDialog } from '../my-labs/components/lab-details-dialog';
@@ -219,7 +220,7 @@ export default function LabCatalogue() {
       });
     }
 
-    return sections;
+    return freeLabGroupsFirst(sections);
   }, [selectedTab, filteredLabs, categories, activeCategoryMap]);
 
   const getCategoryIcon = (category: string) => {

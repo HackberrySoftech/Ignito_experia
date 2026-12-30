@@ -5,7 +5,7 @@ import { useLabStore } from '@/stores/labStore';
 import { MyLabsHeader } from './components/my-labs-header';
 import { ActiveLabs } from './components/active-labs';
 import { LabCard } from './components/lab-card';
-import { LabCatalogFilters, applyCatalogFilters, EMPTY_CATALOG_FILTERS, type LabCatalogFilterState } from './components/lab-catalog-filters';
+import { LabCatalogFilters, applyCatalogFilters, freeLabGroupsFirst, EMPTY_CATALOG_FILTERS, type LabCatalogFilterState } from './components/lab-catalog-filters';
 import { LabDetailsDialog } from './components/lab-details-dialog';
 import { getSavedLabActivities } from '@/Utils/labActivityTracker';
 import { AlertCircle, Loader2, BookOpen, FlaskConical } from 'lucide-react';
@@ -1315,7 +1315,7 @@ export default function MyLabs() {
     if (uncategorized.length > 0) {
       sorted.push({ title: 'Uncategorized', order: Number.MAX_SAFE_INTEGER, labs: uncategorized });
     }
-    return sorted;
+    return freeLabGroupsFirst(sorted);
   };
 
   const groupedPurchasedLabs = useMemo(
