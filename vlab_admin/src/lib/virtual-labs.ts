@@ -1,6 +1,25 @@
+/** Labs that only exist as browser simulations (backend/database/031_add_free_science_labs.mjs). Their code alone decides. */
+const SIMULATION_LAB_CODES = new Map<string, string>([
+  ['human-biology', '/student/biology-lab'],
+  ['microbiology', '/student/microbiology-lab'],
+  ['mathematica', '/student/math-lab'],
+  ['chemistry-lab', '/student/chemistry'],
+  ['physical-science-lab', '/student/physics-lab'],
+])
+
+/** Simulation page of a lab code, or null when the code alone does not prove that it is a simulation. */
+export function getSimulationRouteByCode(code: unknown): string | null {
+  const key = String(code ?? '').trim().toLowerCase().replace(/[\s_]+/g, '-')
+  return SIMULATION_LAB_CODES.get(key) ?? null
+}
+
 /** Resolves browser-based 3D virtual lab routes (Physics, Chemistry, Mathematics & Biology) from DB lab rows or built-in entries. */
 export function getVirtualLabRoute(lab: any): string | null {
   if (!lab) return null
+  // Whatever runtime or task definition the Owner panel saved for these labs, there is no desktop to open.
+  const byCode = getSimulationRouteByCode(lab.labCode || lab.LabCode || lab.id || lab.labId || lab.LabId)
+  if (byCode) return byCode
+
   const id = String(lab.id || lab.labId || lab.LabId || lab.labCode || lab.LabCode || lab._id || '').toLowerCase()
   const title = String(lab.title || lab.name || lab.Title || '').toLowerCase()
   const kind = String(lab.kind || '').toLowerCase()

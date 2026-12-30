@@ -1,4 +1,5 @@
 // Add the five FREE browser science labs (and their "Science" category) to ignito_experia_owner.
+// Add the five FREE browser science labs (and their "Science" category) to ignito_experia_owner.
 //
 // My Labs lists a free lab only when it has an active row with AccessType = 'FREE' in the owner
 // database. Without these rows the catalogue shows the built-in "... Virtual Laboratory" cards.
